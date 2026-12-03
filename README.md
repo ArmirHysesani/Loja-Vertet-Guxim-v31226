@@ -1,6 +1,6 @@
 # Vërtet vs Guxim
 
-Një lojë për të qeshur, për t’u njohur më mirë dhe për të kaluar çaste të bukura me familjen, shoqërinë apo partnerin.
+Një lojë për të qeshur, për t’u njohur më mirë dhe për të kaluar çaste të bukura me familjen, shoqërinë apo partnerin/en.
 
 Krijuar nga **Hello AI Studio**, tërësisht për qëllime argëtimi.
 
