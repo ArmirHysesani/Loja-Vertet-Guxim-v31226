@@ -1,141 +1,429 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#341f97">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="apple-touch-icon" href="./icons/icon-180.png">
-    <title>Vërtet apo Guxim</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9eb8d365-515d-48b6-b565-4a13cc216f6b
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertet vs Guxim</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#160816">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vertet vs Guxim">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
+  <main class="phone-shell">
 
-    <main class="app">
+    <!-- HOME -->
+    <section class="screen active" id="homeScreen">
+      <div class="home-logo">
+        <div class="mini-card">V</div>
+        <div class="mini-card mini-card-alt">G</div>
+      </div>
 
-        <!-- SCREEN 1: HOME -->
-        <section class="screen home-screen" id="homeScreen">
-            <div class="logo-circle">?</div>
-            <h1>Vërtet apo Guxim</h1>
-            <p>Loja që zgjedh lojtarin, e vendos përballë pyetjes ose sfidës dhe e bën natën më argëtuese.</p>
-            <button class="main-btn" onclick="goToPlayers()">Fillo lojën</button>
-        </section>
+      <h1 class="home-title">
+        VËRTET<br>
+        <span>vs</span><br>
+        GUXIM
+      </h1>
 
-        <!-- SCREEN 2: PLAYERS -->
-        <section class="screen hidden" id="playersScreen">
-            <div class="screen-header">
-                <button class="back-btn" onclick="goHome()">←</button>
-                <h2>Lojtarët</h2>
-                <span></span>
-            </div>
+      <p class="home-subtitle">
+        Zgjidh lojtarin. Zgjidh fatin. Trego të vërtetën ose guxo.
+      </p>
 
-            <p class="screen-desc">Shto të gjithë lojtarët që do marrin pjesë në lojë.</p>
+      <div class="home-actions">
+        <button class="btn primary" id="newGameBtn">Fillo lojë të re</button>
+        <button class="btn secondary" id="continueGameBtn">Vazhdo lojën</button>
+        <button class="btn ghost" id="howToPlayBtn">Si luhet?</button>
+        <button type="button" class="btn install" id="installAppBtn">Instalo si aplikacion</button>
+        <button type="button" class="btn ghost" id="contactBtn" aria-haspopup="dialog" aria-controls="contactModal">Na kontaktoni</button>
+      </div>
+      <footer class="studio-signature">Gjeneruar nga Hello AI Studio</footer>
+    </section>
 
-            <div class="input-box">
-                <input type="text" id="playerInput" placeholder="Shkruaj emrin e lojtarit">
-                <button onclick="addPlayer()">Shto</button>
-            </div>
+    <!-- CATEGORY -->
+    <section class="screen" id="categoryScreen">
+      <header class="topbar">
+        <button class="icon-btn" data-back="homeScreen">←</button>
+        <h2>Zgjidh kategorinë</h2>
+        <span></span>
+      </header>
 
-            <div class="players-list-box">
-                <div class="box-title">
-                    <span>Lista e lojtarëve</span>
-                    <small id="playersCount">0 lojtarë</small>
-                </div>
-                <ul id="playersList"></ul>
-            </div>
+      <p class="screen-note">Zgjidh atmosferën e lojës. Mund ta ndryshosh edhe gjatë lojës nga menuja.</p>
 
-            <button class="main-btn" onclick="openCategories('players')">Vazhdo</button>
-        </section>
+      <div class="category-list">
+        <button class="category-btn" data-category="mix">
+          <span>🎲 Mix</span>
+          <small>Family + Friends + Couples</small>
+        </button>
+        <button class="category-btn" data-category="family">
+          <span>🏡 Family</span>
+          <small>E pastër, qesharake dhe familjare</small>
+        </button>
+        <button class="category-btn" data-category="friends">
+          <span>😎 Friends</span>
+          <small>Shoqëri, humor dhe situata të sikletshme</small>
+        </button>
+        <button class="category-btn" data-category="couples">
+          <span>❤️ Couples</span>
+          <small>Romantike, qesharake dhe personale</small>
+        </button>
+        <button class="category-btn adult" data-category="couples18">
+          <span>🥂 Couples +18</span>
+          <small>Premium, vetëm për të rritur</small>
+        </button>
+      </div>
+    </section>
 
-        <section class="screen hidden" id="categoryScreen" aria-labelledby="categoryHeading">
-            <div class="screen-header">
-                <button class="back-btn" onclick="leaveCategories()" aria-label="Kthehu">←</button>
-                <h2 id="categoryHeading">Zgjidh kategorinë</h2>
-                <span></span>
-            </div>
-            <p class="screen-desc">Zgjidh atmosferën e lojës. Kategorinë mund ta ndryshosh edhe nga tavolina.</p>
-            <div class="category-options">
-                <button data-mode="Mix"><strong>🎲 Mix</strong><small>Family + Friends + Couples</small></button>
-                <button data-mode="Family"><strong>🏡 Family</strong><small>E pastër, qesharake dhe familjare</small></button>
-                <button data-mode="Friends"><strong>😎 Friends</strong><small>Shoqëri, humor dhe situata të sikletshme</small></button>
-                <button data-mode="Couples"><strong>❤️ Couples</strong><small>Romantike, qesharake dhe personale</small></button>
-                <button data-mode="Couples +18"><strong>🥂 Couples +18</strong><small>Vetëm për të rritur</small></button>
-            </div>
-        </section>
+    <!-- PLAYERS -->
+    <section class="screen" id="playersScreen">
+      <header class="topbar">
+        <button class="icon-btn" data-back="categoryScreen">←</button>
+        <h2>Lojtarët</h2>
+        <button class="icon-btn menu-open">☰</button>
+      </header>
 
-        <!-- SCREEN 3: TABLE -->
-        <section class="screen hidden" id="tableScreen">
-            <div class="screen-header">
-                <button class="back-btn" onclick="goToPlayers()">←</button>
-                <h2>Tavolina</h2>
-                <span></span>
-            </div>
+      <div id="inProgressBadge" class="info-badge hidden">Lojë në progres — ndryshimet ruhen</div>
 
-            <p class="screen-desc">Shtyp START dhe loja do zgjedhë një lojtar rastësisht.</p>
+      <p class="screen-note">Shto 2 deri në 12 lojtarë. Avatari vendoset automatikisht kur klikon Shto.</p>
 
-            <button class="mode-switch" onclick="openCategories('table')">Kategoria: <strong id="tableMode">Mix</strong> · Ndrysho</button>
-            <div class="table-area">
-                <div class="round-table" id="roundTable">
-                    <button class="start-btn" id="startPickBtn" onclick="startPicking()">START</button>
-                </div>
-            </div>
+      <div class="input-row">
+        <input id="playerNameInput" type="text" maxlength="18" placeholder="Emri i lojtarit" />
+        <button class="btn compact" id="addPlayerBtn">Shto</button>
+      </div>
 
-            <div class="selected-box hidden" id="selectedBox">
-                <p>U përzgjodh</p>
-                <h3 id="selectedPlayerName">Lojtari</h3>
-                <button class="main-btn" onclick="goToChallenge()">Vazhdo</button>
-            </div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>Lista e lojtarëve</span>
+          <small id="playersCount">0/12</small>
+        </div>
+        <ul class="player-list" id="playersList"></ul>
+      </div>
 
-            <div class="score-box">
-                <div class="box-title">
-                    <span>Pikët</span>
-                    <small>Renditja</small>
-                </div>
-                <ul id="scoreList"></ul>
-            </div>
-        </section>
+      <div class="panel">
+        <div class="panel-title">
+          <span>Raundet</span>
+          <small>1 lojtar = 1 raund</small>
+        </div>
+        <div class="round-options">
+          <button class="round-btn active" data-rounds="10">10</button>
+          <button class="round-btn" data-rounds="15">15</button>
+          <button class="round-btn" data-rounds="20">20</button>
+          <button class="round-btn" data-rounds="unlimited">Pa limit</button>
+        </div>
+      </div>
 
-        <!-- SCREEN 4: CHALLENGE -->
-        <section class="screen hidden" id="challengeScreen">
-            <div class="screen-header">
-                <button class="back-btn" onclick="goToTable()">←</button>
-                <h2 id="challengePlayerName">Lojtari</h2>
-                <span></span>
-            </div>
+      <button class="btn primary" id="goTableBtn">Vazhdo te tavolina</button>
+    </section>
 
-            <div class="player-status">
-                <p>Është radha e</p>
-                <h1 id="activePlayerName">Lojtari</h1>
-                <span id="activePlayerScore">0 pikë</span>
-            </div>
+    <!-- TABLE -->
+    <section class="screen" id="tableScreen">
+      <header class="topbar">
+        <button class="icon-btn" id="homeFromTableBtn">←</button>
+        <h2>Tavolina</h2>
+        <button class="icon-btn menu-open">☰</button>
+      </header>
 
-            <div class="choice-panel" id="choicePanel">
-                <h3>Zgjidh një opsion</h3>
-                <div class="choice-buttons">
-                    <button onclick="chooseTruth()">Vërtet</button>
-                    <button onclick="chooseDare()">Guxim</button>
-                </div>
-            </div>
+      <div class="status-card">
+        <div>
+          <small>Kategoria</small>
+          <strong id="tableCategory">Mix</strong>
+        </div>
+        <div>
+          <small>Raundi</small>
+          <strong id="roundStatus">1 / 10</strong>
+        </div>
+      </div>
 
-            <div class="task-panel hidden" id="taskPanel">
-                <div class="task-type" id="taskType">Vërtet</div>
-                <p id="taskText" aria-live="polite">Pyetja ose sfida do shfaqet këtu.</p>
+      <div class="table-area">
+        <div class="orbital-table" id="orbitalTable">
+          <div class="orbit-ring"></div>
+          <button class="start-pick" id="startPickBtn">START</button>
+        </div>
+      </div>
 
-                <div class="task-actions">
-                    <button class="done-btn" onclick="taskDone()">U krye</button>
-                    <button class="fail-btn" onclick="taskFailed()">Nuk u krye</button>
-                    <button class="alt-btn" id="alternativeBtn" onclick="useAlternative()">Mundësi tjetër</button>
-                </div>
+      <div class="selected-card hidden" id="selectedCard">
+        <small>U përzgjodh</small>
+        <h3 id="selectedPlayerText">Lojtari</h3>
+        <button class="btn primary" id="goChallengeBtn">Vazhdo</button>
+        <p class="auto-note">Kalimi bëhet automatikisht pas 3 sekondash.</p>
+      </div>
 
-                <p class="alternative-info" id="alternativeInfo">
-                    Mundësia tjetër mund të përdoret vetëm një herë në këtë raund dhe vlen 0.5 pikë nëse kryhet.
-                </p>
-            </div>
-        </section>
+      <div class="panel">
+        <div class="panel-title">
+          <span>Pikët</span>
+          <small>Renditja</small>
+        </div>
+        <ul id="scoreList" class="score-list"></ul>
+      </div>
 
-    </main>
+      <div class="panel">
+        <div class="panel-title">
+          <span>Historiku</span>
+          <small>3 të fundit</small>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
 
-    <script src="js/questions.js"></script>
-    <script src="script.js"></script>
+    <!-- CHALLENGE -->
+    <section class="screen" id="challengeScreen">
+      <header class="topbar">
+        <button class="icon-btn" data-back="tableScreen">←</button>
+        <h2 id="challengeHeaderName">Lojtari</h2>
+        <button class="icon-btn menu-open">☰</button>
+      </header>
+
+      <div class="active-player">
+        <span id="activeAvatar">😎</span>
+        <div>
+          <small>Është radha e</small>
+          <strong id="activePlayerName">Lojtari</strong>
+        </div>
+        <em id="activePlayerScore">0 pikë</em>
+      </div>
+
+      <div class="choice-card" id="choiceCard">
+        <h3>Zgjidh fatin</h3>
+        <p>Do tregosh të vërtetën apo do pranosh guximin?</p>
+        <div class="choice-grid">
+          <button class="truth-btn" id="truthBtn">💬 Vërtet</button>
+          <button class="dare-btn" id="dareBtn">🔥 Guxim</button>
+        </div>
+      </div>
+
+      <div class="flip-card hidden" id="taskCard">
+        <div class="task-type" id="taskType">💬 VËRTET</div>
+        <p class="task-text" id="taskText">Pyetja shfaqet këtu.</p>
+
+        <div class="task-actions">
+          <button class="btn success" id="doneBtn">U krye</button>
+          <button class="btn danger" id="failedBtn">Nuk u krye</button>
+          <button class="btn rescue" id="rescueBtn">Kartë shpëtimi</button>
+        </div>
+
+        <p class="small-warning" id="rescueNote">
+          Kartë shpëtimi: +0.5 nëse kryhet, -1.5 nëse nuk kryhet. Nëse e përdor tani, herën tjetër nuk e zgjedh dot.
+        </p>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <small>Rezultati</small>
+        <h1 id="resultText">Ana +1</h1>
+        <p id="resultSubtext">Po kthehemi te tavolina...</p>
+      </div>
+    </section>
+
+    <!-- WINNER -->
+    <section class="screen" id="winnerScreen">
+      <div class="winner-card">
+        <div class="confetti">✦ ✧ ✦</div>
+        <div class="trophy">🏆</div>
+        <small>Fituesi është</small>
+        <h1 id="winnerName">Ana</h1>
+        <h3 id="winnerScore">10 pikë</h3>
+
+        <div class="panel final-panel">
+          <div class="panel-title">
+            <span>Renditja finale</span>
+            <small>Pikët</small>
+          </div>
+          <ul id="finalRanking" class="score-list"></ul>
+        </div>
+
+        <button class="btn primary" id="winnerBackTableBtn">Kthehu te tavolina</button>
+        <button class="btn winner-new-game" id="winnerNewGameBtn">Lojë e re</button>
+      </div>
+    </section>
+
+
+    <dialog id="contactModal" class="modal-card" aria-labelledby="contactTitle">
+      <form method="dialog">
+        <button class="close-btn" aria-label="Mbyll" autofocus>×</button>
+      </form>
+      <h3 id="contactTitle">Na kontaktoni</h3>
+      <p>Ke një pyetje që do ta bëje në tavolinë ose një sfidë që do ta provoje me shoqërinë? Na shkruaj te <strong>Hello AI Studio</strong> në Instagram.</p>
+      <p>Na trego çfarë do të përmirësoje te loja dhe na ndiq për të zbuluar lojërat e tjera që po përgatisim.</p>
+      <a class="btn secondary-dark" href="https://www.instagram.com/hello_ai_studio/" target="_blank" rel="noopener noreferrer">Hap Instagramin · @hello_ai_studio</a>
+    </dialog>
+
+    <!-- INSTALL HELP MODAL -->
+    <dialog class="modal-card home-dialog" id="installHelpModal" aria-labelledby="installHelpTitle">
+      <header class="dialog-header">
+        <h3 id="installHelpTitle">Instalo si aplikacion</h3>
+        <form method="dialog"><button class="close-btn" aria-label="Mbyll udhëzimet" autofocus>×</button></form>
+      </header>
+      <div class="dialog-body" tabindex="0" aria-label="Hapat e instalimit">
+        <p id="installIos"><strong>iPhone ose iPad</strong><br>Hape lojën në Safari. Zgjidh Share → Add to Home Screen. Nëse shfaqet Open as Web App, aktivizoje. Pastaj shtyp Add.</p>
+        <p id="installAndroid"><strong>Android</strong><br>Hape lojën në Chrome. Te menuja ⋮, zgjidh Install app ose Add to Home screen dhe pastaj Install, nëse shfaqet.</p>
+        <p id="installComputer"><strong>Kompjuter</strong><br>Në Chrome ose Edge, kliko ikonën e instalimit në shiritin e adresës kur shfaqet. Në Chrome mund të zgjedhësh edhe ⋮ → Cast, save, and share → Install page as app.</p>
+        <p>Nëse e hape linkun nga Instagram ose WhatsApp, përdor opsionin për ta hapur në shfletuesin e telefonit.</p>
+      </div>
+    </dialog>
+
+    <!-- AGE MODAL -->
+    <div class="modal hidden" id="ageModal">
+      <div class="modal-card adult-modal">
+        <h3>Couples +18</h3>
+        <p>Kjo kategori është vetëm për persona mbi 18 vjeç. A konfirmoni që të gjithë lojtarët janë mbi 18 vjeç?</p>
+        <button class="btn primary" id="ageYesBtn">Po, jemi mbi 18 vjeç</button>
+        <button class="btn ghost-dark" id="ageNoBtn">Jo, kthehu mbrapa</button>
+      </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <dialog class="modal-card home-dialog" id="rulesModal" aria-labelledby="rulesTitle">
+      <header class="dialog-header">
+        <h3 id="rulesTitle">Si luhet?</h3>
+        <form method="dialog"><button class="close-btn" id="closeRulesBtn" aria-label="Mbyll rregullat" autofocus>×</button></form>
+      </header>
+      <div class="dialog-body" tabindex="0" aria-label="Përmbajtja e rregullave">
+        <p class="rules-short">
+          Shto lojtarët, zgjidh kategorinë, shtyp START dhe lëre lojën të zgjedhë fatin.
+        </p>
+        <button class="btn secondary-dark" id="toggleFullRulesBtn" aria-expanded="false" aria-controls="fullRules">Rregullat e plota</button>
+
+        <div class="full-rules hidden" id="fullRules">
+          <div class="rules-block">
+            <h4>Qëllimi i lojës</h4>
+            <p>Loja zgjedh rastësisht një lojtar nga tavolina. Lojtari zgjedh <strong>Vërtet</strong> ose <strong>Guxim</strong>. Qëllimi është të pranosh sfida, të përgjigjesh me sinqeritet dhe të mbledhësh sa më shumë pikë.</p>
+
+            <h4>Si funksionon një raund</h4>
+            <ul>
+              <li>1 lojtar i përzgjedhur = 1 raund.</li>
+              <li>Pasi lojtari përgjigjet ose kryen sfidën, loja kthehet te tavolina.</li>
+              <li>Nëse ka 4 ose më shumë lojtarë, i njëjti lojtar nuk zgjidhet përsëri për të paktën 2 raunde.</li>
+            </ul>
+
+            <h4>Pikët</h4>
+            <ul>
+              <li>✅ <strong>U krye</strong>: +1 pikë.</li>
+              <li>❌ <strong>Nuk u krye</strong>: -1 pikë.</li>
+              <li>🃏 <strong>Kartë shpëtimi e kryer</strong>: +0.5 pikë.</li>
+              <li>⚠️ <strong>Kartë shpëtimi e dështuar</strong>: -1.5 pikë.</li>
+            </ul>
+
+            <h4>Karta e shpëtimit</h4>
+            <p>Karta e shpëtimit përdoret kur lojtari nuk do pyetjen ose sfidën e parë. Ajo ka risk: nëse nuk kryhet, humb më shumë pikë. Nëse një lojtar e përdor një herë, herën tjetër që i bie radha nuk mund ta përdorë; pastaj i rikthehet përsëri.</p>
+
+            <h4>Kartat surprizë</h4>
+            <p>Nëse aktivizohen nga menuja, mund të shfaqen rrallë pas zgjedhjes Vërtet/Guxim. Ato mund të japin bonus, risk, imunitet ose sfidë speciale për lojtarin/grupin.</p>
+
+            <h4>Fundi i lojës</h4>
+            <p>Kur mbarojnë raundet ose kur mbyllet loja nga menuja, shfaqet fituesi dhe renditja finale. Nëse ka barazim në vend të parë, luhet <strong>Sudden Death</strong> derisa të mbetet vetëm një fitues.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MENU BOTTOM SHEET -->
+    <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+    <div class="bottom-sheet hidden" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      <h3>Menu</h3>
+
+      <button class="sheet-item table-only" id="changeCategoryBtn">Ndrysho kategorinë</button>
+      <button class="sheet-item table-only" id="editPlayersBtn">Ndrysho lojtarët</button>
+      <button class="sheet-item table-only" id="resetScoresBtn">Rifillo pikët</button>
+      <button class="sheet-item table-only" id="toggleSurpriseBtn">Kartat surprizë: OFF</button>
+
+      <button class="sheet-item challenge-only" id="skipPlayerBtn">Skip lojtarin</button>
+
+      <button class="sheet-item" id="quickRulesBtn">Rregullat e pikëve</button>
+      <button class="sheet-item danger-text" id="finishGameBtn">Mbyll lojën / Shfaq fituesin</button>
+      <button class="sheet-item" id="goHomeMenuBtn">Kthehu në faqen kryesore</button>
+    </div>
+
+    <!-- QUICK RULES -->
+    <div class="modal hidden" id="quickRulesModal">
+      <div class="modal-card">
+        <button class="close-btn" id="closeQuickRulesBtn">×</button>
+        <h3>Pikët</h3>
+        <ul class="quick-rules-list">
+          <li>✅ U krye: +1</li>
+          <li>❌ Nuk u krye: -1</li>
+          <li>🃏 Kartë shpëtimi e kryer: +0.5</li>
+          <li>⚠️ Kartë shpëtimi e dështuar: -1.5</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/gameLogic.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const installButton = document.getElementById("installAppBtn");
+    const installHelp = document.getElementById("installHelpModal");
+    const standalone = window.matchMedia("(display-mode: standalone)");
+    let installPrompt = null;
+    let installedThisVisit = false;
+
+    function updateInstallButton() {
+      installButton.classList.toggle("hidden", installedThisVisit || standalone.matches || navigator.standalone === true);
+    }
+
+    function showInstallHelp() {
+      const ua = navigator.userAgent;
+      const ios = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const android = /Android/i.test(ua);
+      document.getElementById("installIos").hidden = !ios;
+      document.getElementById("installAndroid").hidden = !android;
+      document.getElementById("installComputer").hidden = ios || android;
+      if (!installHelp.open) installHelp.showModal();
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      updateInstallButton();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installedThisVisit = true;
+      installPrompt = null;
+      if (installHelp.open) installHelp.close();
+      updateInstallButton();
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return showInstallHelp();
+      const prompt = installPrompt;
+      installPrompt = null;
+      installButton.disabled = true;
+      try {
+        await prompt.prompt();
+        await prompt.userChoice;
+      } catch {
+        showInstallHelp();
+      } finally {
+        installButton.disabled = false;
+        updateInstallButton();
+      }
+    });
+
+    if (standalone.addEventListener) standalone.addEventListener("change", updateInstallButton);
+    window.addEventListener("pageshow", updateInstallButton);
+    updateInstallButton();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js", { scope: "./" }).catch(function (error) {
+          console.log("Service Worker nuk u regjistrua:", error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
