@@ -1,6 +1,24 @@
-'use strict';
-const PUZZLES = [...window.FJALEKRYQ_1, ...window.FJALEKRYQ_2, ...window.FJALEKRYQ_3];
-const byId = Object.fromEntries(PUZZLES.map(puzzle => [puzzle.id, puzzle]));
-function challengeCount(level = 4) {
-  return level === 4 ? PUZZLES.length : PUZZLES.filter(puzzle => puzzle.level === level).length;
-}
+window.GameData = (function () {
+  const bank = window.QuestionBank;
+
+  if (!bank) {
+    console.error("QuestionBank mungon. Kontrollo js/questions.js");
+    return {
+      avatars: ["😎","😂","🔥","🥳"],
+      categories: {
+        mix: { label: "Mix", emoji: "🎲", includes: ["family", "friends", "couples"] },
+        family: { label: "Family", emoji: "🏡" },
+        friends: { label: "Friends", emoji: "😎" },
+        couples: { label: "Couples", emoji: "❤️" },
+        couples18: { label: "Couples +18", emoji: "🥂" }
+      },
+      cards: []
+    };
+  }
+
+  return {
+    avatars: bank.avatars || ["😎","😂","🔥","🥳"],
+    categories: bank.categories,
+    cards: bank.cards || []
+  };
+})();
