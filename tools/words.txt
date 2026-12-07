@@ -1,0 +1,769 @@
+1|TIRANË|Kryeqyteti i Shqipërisë.
+1|DURRËS|Qytet bregdetar shqiptar me amfiteatër antik.
+1|VLORË|Qyteti ku u shpall pavarësia e Shqipërisë.
+1|BERAT|Qyteti i një mbi një dritareve.
+1|KORÇË|Qyteti i serenatave dhe i Mësonjëtores së parë shqipe.
+1|PËRMET|Qytet i njohur për glikotë dhe trëndafilat.
+1|SHKODËR|Qyteti pranë kalasë së Rozafës.
+1|KRUJË|Qyteti i kalasë së Skënderbeut.
+1|SARANDË|Qytet turistik pranë Butrintit.
+1|KUKËS|Qyteti pranë bashkimit të Drinit të Bardhë me të Zi.
+1|FIER|Qyteti pranë parkut arkeologjik të Apolonisë.
+1|LEZHË|Qyteti ku prehet Skënderbeu.
+1|DRIN|Lumi që formon liqenet e Fierzës dhe të Komanit.
+1|VJOSË|Lumi që kalon në Përmet.
+1|MAT|Lumë i Shqipërisë që ka të njëjtin emër me një krahinë.
+1|BUNË|Lumi që del nga liqeni i Shkodrës.
+1|OSUM|Lumi që kalon në Berat.
+1|DET|Ujë i kripur që shtrihet ndërmjet brigjeve.
+1|MAL|Ngritje e madhe natyrore e tokës.
+1|LUMË|Rrjedhë natyrore uji.
+1|PËRRUA|Rrjedhë e vogël uji.
+1|LIQEN|Sipërfaqe uji e rrethuar nga toka.
+1|BREG|Vendi ku toka takohet me ujin.
+1|ISHULL|Tokë e rrethuar nga uji.
+1|FUSHË|Sipërfaqe e gjerë dhe e rrafshët toke.
+1|PYLL|Sipërfaqe e mbuluar me shumë pemë.
+1|PEMË|Bimë me trung dhe degë.
+1|LULE|Bimë e njohur për petalet e saj.
+1|GJETHE|Pjesë e gjelbër e bimës që merr dritën.
+1|RRËNJË|Pjesa e bimës që zakonisht ndodhet nën tokë.
+1|FARË|Prej saj mund të mbijë një bimë e re.
+1|BAR|Bimësi e ulët që mbulon livadhet.
+1|GRURË|Drithë nga i cili bëhet zakonisht mielli për bukë.
+1|MISËR|Drithë me kallinj dhe kokrra të verdha.
+1|ORIZ|Drithë që përdoret për pilaf.
+1|ULLI|Pemë mesdhetare nga frutat e së cilës nxirret vaj.
+1|LIMON|Frut i verdhë me shije të thartë.
+1|MOLLË|Frut që lidhet me shprehjen «një në ditë».
+1|DARDHË|Frut zakonisht më i gjerë poshtë sesa pranë bishtit.
+1|FTUA|Frut aromatik, nga i cili bëhet gliko dhe reçel.
+1|FIK|Frut i pemës që thahet shpesh për dimër.
+1|ARRË|Frut me lëvozhgë të fortë dhe thelb të ndarë.
+1|RRUSH|Frut me kokrra në vile, prej të cilit bëhet vera.
+1|KUMBULL|Frut me bërthamë, shpesh vjollcë.
+1|QERSHI|Frut i vogël i kuq me bërthamë dhe bisht.
+1|PATATE|Perime nga e cila bëhen patatinat.
+1|QEPË|Perime që shpesh na bën të lotojmë kur e presim.
+1|HUDHËR|Perime me thelpinj dhe aromë të fortë.
+1|DOMATE|Përbërësi kryesor i sallatës me kastravec dhe i salcës së kuqe.
+1|SPECA|Perime që mbushen shpesh me oriz.
+1|KRIPË|Përdoret për t'i dhënë ushqimit shije të kripur.
+1|SHEQER|Përbërës që ëmbëlson kafenë.
+1|MJALTË|Produkt i ëmbël që prodhojnë bletët.
+1|BUKË|Ushqim që piqet nga brumi i miellit.
+1|MISH|Ushqim që merret nga kafshët.
+1|DJATHË|Produkt qumështi që mund të jetë i bardhë ose kaçkavall.
+1|KOS|Produkt qumështi i fermentuar.
+1|GJALPË|Yndyrë qumështi që lyhet mbi bukë.
+1|BYREK|Gatim me petë dhe mbushje.
+1|SUPË|Gatim i lëngshëm që hahet me lugë.
+1|PITE|Gatim me petë, i afërt me byrekun.
+1|TAVË|Enë ku piqen ushqimet në furrë.
+1|FURRË|Pajisja ku piqet buka.
+1|LUGË|Mjet për të ngrënë supë.
+1|PIRUN|Mjet ngrënieje me dhëmbë.
+1|THIKË|Mjet për të prerë ushqimin.
+1|GOTË|Enë e vogël nga e cila pimë.
+1|FILXHAN|Enë me dorezë për kafe ose çaj.
+1|UJË|Lëngu që pijmë për të shuar etjen.
+1|KAFE|Pije e përgatitur nga kokrrat e pjekura të një bime.
+1|ÇAJ|Pije që përgatitet duke futur gjethe ose bimë në ujë të nxehtë.
+1|QUMËSHT|Lëngu i bardhë që prodhon lopa.
+1|QEN|Kafshë shtëpiake që leh.
+1|MACE|Kafshë shtëpiake që mjaullin.
+1|DELE|Kafshë nga e cila merret leshi.
+1|LOPË|Kafshë që pëllit dhe jep qumësht.
+1|DHI|Kafshë shtëpiake që ngjitet lehtë në shkëmbinj dhe ka brirë.
+1|KALË|Kafshë mbi të cilën mund të kalërojmë.
+1|GOMAR|Kafshë me veshë të gjatë, që pëllin.
+1|LEPUR|Kafshë me veshë të gjatë që kërcen.
+1|ARI|Kafshë e madhe që njihet për gjumin dimëror.
+1|UJK|Kafshë e egër që ulërin dhe jeton shpesh në tufa.
+1|DHELPËR|Kafshë e egër që njihet në përralla për dinakërinë.
+1|LUAN|Kafshë e quajtur mbreti i xhunglës.
+1|TIGËR|Mace e madhe e egër me vija në gëzof.
+1|ZEBËR|Kafshë me vija bardhë e zi.
+1|DELFIN|Gjitar detar i njohur për kërcimet.
+1|PESHK|Kafshë ujore që merr frymë me velëza.
+1|BLETË|Insekt që prodhon mjaltë.
+1|MIZË|Insekt i zakonshëm që gumëzhin pranë ushqimit.
+1|PULË|Shpend shtëpiak që bën vezë.
+1|ROSË|Shpend ujor me sqep të gjerë.
+1|PATË|Shpend ujor më i madh se rosa.
+1|PËLLUMB|Shpend i përdorur dikur për të dërguar letra.
+1|SORRË|Shpend zakonisht me pendë të zeza që krakëllin.
+1|BUF|Shpend grabitqar që gjuan natën.
+1|ZOG|Shpend i vogël ose i sapodalë nga veza.
+1|VEZË|Prej saj del zogu.
+1|VESH|Organi i dëgjimit.
+1|HUNDË|Organi me të cilin nuhasim.
+1|GOJË|Me të flasim dhe hamë.
+1|DORË|Pjesa e gjymtyrës me pesë gishta.
+1|KËMBË|Gjymtyrë që përdoret për të ecur.
+1|GJU|Nyja midis kofshës dhe kërcirit.
+1|ZEMËR|Organi që pompon gjakun.
+1|GJAK|Lëngu i kuq që qarkullon në trup.
+1|FLOKË|Fijet që rriten në kokë.
+1|DHËMB|Me të kafshojmë dhe përtypim.
+1|GISHT|Një nga pesë pjesët fundore të dorës.
+1|KOKË|Pjesa e trupit që përmban trurin.
+1|QAFË|Pjesa e trupit që lidh kokën me trungun.
+1|TRUP|Tërësia fizike e njeriut.
+1|LËKURË|Mbulesa e jashtme e trupit.
+1|KOCKË|Pjesë e fortë e skeletit.
+1|NËNË|Mamaja.
+1|BABA|Prindi mashkull.
+1|MOTËR|Vajza e së njëjtës familje, në raport me fëmijët e tjerë.
+1|VËLLA|Djali i së njëjtës familje, në raport me fëmijët e tjerë.
+1|GJYSH|Babai i njërit prej prindërve.
+1|GJYSHE|Nëna e njërit prej prindërve.
+1|FËMIJË|Njeri i vogël në moshë.
+1|VAJZË|Fëmijë i gjinisë femërore.
+1|DJALË|Fëmijë i gjinisë mashkullore.
+1|MIK|Shok i afërt.
+1|SHOK|Njeri me të cilin shoqërohemi.
+1|MJEK|Personi që diagnostikon dhe trajton sëmundjet.
+1|KUQ|Ngjyra e flamurit shqiptar, përveç së zezës.
+1|BLU|Ngjyra e qiellit të kthjellët.
+1|BARDHË|Ngjyra e borës së pastër.
+1|VERDHË|Ngjyra tipike e limonit të pjekur.
+1|JESHILE|Ngjyra e barit të freskët.
+1|DITË|Koha nga lindja deri në perëndimin e diellit.
+1|NATË|Koha kur zakonisht nuk shihet dielli.
+1|ORË|Njësi kohe me gjashtëdhjetë minuta.
+1|MINUTË|Njësi kohe me gjashtëdhjetë sekonda.
+1|JAVË|Periudhë prej shtatë ditësh.
+1|MUAJ|Një nga dymbëdhjetë pjesët e vitit.
+1|VIT|Periudhë prej dymbëdhjetë muajsh.
+1|MARS|Muaji i tretë i vitit.
+1|PRILL|Muaji i katërt i vitit.
+1|MAJ|Muaji i pestë i vitit.
+1|QERSHOR|Muaji i gjashtë i vitit.
+1|KORRIK|Muaji i shtatë i vitit.
+1|GUSHT|Muaji i tetë i vitit.
+1|TETOR|Muaji i dhjetë i vitit.
+1|NËNTOR|Muaji i festës së Pavarësisë.
+1|DHJETOR|Muaji i fundit i vitit.
+1|DIMËR|Stina më e ftohtë.
+1|VERË|Stina më e nxehtë.
+1|VJESHTË|Stina kur bien shumë gjethe.
+1|DIELL|Ylli që ndriçon Tokën gjatë ditës.
+1|HËNË|Sateliti natyror i Tokës.
+1|YLL|Trup qiellor që lëshon dritën e vet.
+1|QIELL|Hapësira që shohim mbi kokë.
+1|SHI|Pika uji që bien nga retë.
+1|BORË|Reshje të bardha që bien në të ftohtë.
+1|ERË|Lëvizje e ajrit.
+1|AKULL|Ujë i ngrirë.
+1|ZJARR|Flakë që jep nxehtësi dhe dritë.
+1|TYM|Përzierje gazesh dhe grimcash që ngrihet nga djegia.
+1|TOKË|Planeti ku jetojmë.
+1|AJËR|Përzierja e gazeve që thithim.
+1|GUR|Copë e fortë shkëmbi.
+1|RËRË|Kokrra të imëta shkëmbi në plazh.
+1|BALTA|Dheu i përzier me ujë.
+1|DRU|Materiali i trungut të pemës.
+1|HEKUR|Metal që tërhiqet nga magneti.
+1|LETËR|Materiali ku shkruajmë me laps.
+1|LIBËR|Vëllim me faqe të lidhura, për lexim.
+1|LAPS|Mjet shkrimi me grafit.
+1|FLETË|Një copë letër me dy anë.
+1|SHKOLLË|Institucion ku mësojnë nxënësit.
+1|KLASË|Dhoma ku zhvillohet mësimi.
+1|NOTË|Vlerësimi i nxënësit në shkollë.
+1|EMËR|Fjala me të cilën na thërrasin.
+1|FJALË|Njësi gjuhësore që ka kuptim.
+1|TEKST|Shkrim i përbërë nga fjalë dhe fjali.
+1|GJUHË|Mjeti i komunikimit me fjalë.
+1|SHTËPI|Vendbanimi i familjes.
+1|DERË|Hyrje që hapet dhe mbyllet.
+1|ÇATI|Mbulesa e sipërme e shtëpisë.
+1|MUR|Ndarje vertikale e ndërtimit.
+1|DHOMË|Hapësirë e veçuar brenda shtëpisë.
+1|SHTRAT|Mobilie ku flemë.
+1|RAFT|Pjesë mobilieje ku vendosen librat.
+1|LLAMBË|Pajisje që jep dritë.
+1|PASQYRË|Sipërfaqe ku shohim pasqyrimin tonë.
+1|ÇELËS|Mjet për të hapur bravën.
+1|ZILE|Pajisje që bie për të njoftuar.
+1|TREN|Mjet transporti që ecën në shina.
+1|AUTOBUS|Mjet rrugor për shumë pasagjerë.
+1|ANIJE|Mjet i madh lundrimi.
+1|VARKË|Mjet i vogël lundrimi.
+1|URË|Ndërtim për të kaluar mbi një lumë.
+1|RRUGË|Vend kalimi për njerëz e automjete.
+1|VULA|Shenja e vendosur në dokument me stampë.
+1|PARA|Mjeti që përdorim për të paguar.
+1|LEK|Monedha zyrtare e Shqipërisë.
+1|EURO|Monedha e përbashkët e shumë vendeve të BE-së.
+1|BANKË|Institucion ku mund të depozitojmë para.
+1|POSTË|Shërbimi që dërgon letra dhe pako.
+1|TREG|Vend ku shiten e blihen mallra.
+1|TOP|Objekt sferik që përdoret në shumë sporte.
+1|GOL|Shënohet kur topi kalon vijën e portës në futboll.
+1|PIKË|Shenjë pikësimi që mbyll zakonisht një fjali.
+1|TENIS|Sport me raketë dhe rrjetë.
+1|SKI|Mjet i gjatë për rrëshqitje mbi borë.
+1|NOT|Sport i lëvizjes në ujë.
+1|KËNGË|Kompozim që këndohet.
+1|VALLE|Lëvizje të trupit në ritmin e muzikës.
+1|PIANO|Instrument muzikor me taste të bardha e të zeza.
+1|KITARË|Instrument me tela, zakonisht gjashtë.
+1|DAULLE|Instrument me membranë që goditet me shkopinj.
+1|FILM|Vepër që shfaqet në ekranin e kinemasë.
+1|AKTOR|Person që luan një rol në teatër ose film.
+1|FOTO|Pamje e fiksuar me aparat fotografik.
+1|RADIO|Pajisje për të dëgjuar transmetime zanore.
+1|ROMË|Kryeqyteti i Italisë.
+1|PARIS|Kryeqyteti i Francës.
+1|ATHINË|Kryeqyteti i Greqisë.
+1|LONDËR|Kryeqyteti i Mbretërisë së Bashkuar.
+1|BERLIN|Kryeqyteti i Gjermanisë.
+1|MADRID|Kryeqyteti i Spanjës.
+1|ITALI|Vendi europian që ngjan me një çizme në hartë.
+1|GREQI|Vendi në jug të Shqipërisë.
+1|KOSOVË|Shteti me kryeqytet Prishtinën.
+1|EGJIPT|Vendi i piramidave të Gizës.
+1|KINË|Vendi i Murit të Madh.
+1|INDI|Vendi ku ndodhet Taj Mahali.
+1|RUSI|Shteti me sipërfaqen më të madhe në botë.
+1|JAPONI|Shteti i njohur si vendi i diellit që lind.
+2|ROZAFË|Kalaja e Shkodrës që lidhet me legjendën e murosjes.
+2|TOMORR|Mali i shenjtë mbi krahinën e Beratit.
+2|DAJT|Mali pranë Tiranës ku shkohet edhe me teleferik.
+2|LLOGARA|Qafë malore pranë rivierës shqiptare.
+2|VALBONË|Luginë dhe lumë i Alpeve Shqiptare.
+2|THETH|Fshat i Alpeve i njohur për kishën dhe kullën e ngujimit.
+2|KOMAN|Liqen artificial i formuar mbi lumin Drin.
+2|SHALË|Lumë që derdhet në liqenin e Komanit.
+2|SEMAN|Lumi që formohet nga bashkimi i Devollit me Osumin.
+2|DEVOLL|Lumë dhe krahinë në juglindje të Shqipërisë.
+2|PRESPË|Liqenet në zonën kufitare të Shqipërisë, Greqisë dhe Maqedonisë së Veriut.
+2|DHËRMI|Fshat turistik bregdetar midis Llogarasë dhe Himarës.
+2|HIMARË|Qytet bregdetar i rivierës shqiptare.
+2|KSAMIL|Vend turistik pranë Sarandës, i njohur për ishujt e vegjël.
+2|DIVJAKË|Qytet pranë lagunës së Karavastasë.
+2|PATOS|Qytet i njohur për industrinë e naftës pranë Fierit.
+2|MIRDITË|Krahinë veriore e njohur për krahinën e Oroshit.
+2|TROPOJË|Krahinë ku gjendet lugina e Valbonës.
+2|DIBËR|Krahinë në afërsi të malit të Korabit.
+2|KORAB|Maja më e lartë e Shqipërisë.
+2|SAZAN|Ishulli në hyrje të gjirit të Vlorës.
+2|JON|Deti që lag rivierën jugore shqiptare.
+2|BESË|Premtim solemn në traditën shqiptare.
+2|KANUN|Përmbledhje rregullash zakonore shqiptare.
+2|ODA|Dhoma tradicionale e pritjes së miqve.
+2|KULLË|Ndërtesë tradicionale e lartë, shpesh prej guri.
+2|PLIS|Emër tjetër për qeleshen e bardhë.
+2|OPINGË|Këpucë tradicionale prej lëkure.
+2|LAHUTË|Instrument tradicional me një tel.
+2|FYELL|Instrument tradicional frymor në formë tubi.
+2|ÇIFTELI|Instrument tradicional shqiptar me dy tela.
+2|ISO|Zëri mbajtës në këngën polifonike.
+2|GLIKO|Ëmbëlsirë tradicionale me fruta të ruajtura në shurup.
+2|PETULL|Gatim prej brumi të skuqur.
+2|RAKI|Pije tradicionale e distiluar nga frutat.
+2|NAIM|Emri i poetit Frashëri që shkroi «Bagëti e bujqësi».
+2|SAMI|Emri i rilindësit Frashëri që shkroi «Shqipëria ç'ka qenë…».
+2|DERADA|Mbiemri i autorit të «Këngëve të Milosaos», me të dyja pjesët.
+2|FISHTA|Mbiemri i autorit të «Lahutës së Malcis».
+2|MIGJENI|Pseudonimi i autorit të «Vargjeve të lira».
+2|KADARE|Mbiemri i shkrimtarit të «Kronikë në gur».
+2|ÇABEJ|Mbiemri i gjuhëtarit Eqrem.
+2|KONICA|Mbiemri i publicistit Faik.
+2|NOLI|Mbiemri i Fanit, përkthyes dhe ish-kryeministër shqiptar.
+2|LASGUSH|Emri letrar i poetit Poradeci.
+2|BOGDANI|Mbiemri i autorit të «Çetës së profetëve».
+2|BUZUKU|Mbiemri i autorit të «Mesharit».
+2|MESHARI|Libri shqip i Gjon Buzukut, botuar më 1555.
+2|ISMAIL|Emri i Qemalit që ngriti flamurin në Vlorë.
+2|GJERGJ|Emri i Kastriotit, i njohur si Skënderbeu.
+2|TEUTË|Mbretëresha ilire që u përball me Romën.
+2|AGRON|Mbreti ilir, bashkëshorti i Teutës.
+2|ILIR|Pjesëtar i popullsive të lashta të Ballkanit perëndimor.
+2|ARBËR|Emërtim historik për shqiptarët dhe vendin e tyre.
+2|ELBASAN|Qyteti ku u themelua shkolla Normale më 1909.
+2|TROJË|Qyteti i luftës së përshkruar në «Iliadë».
+2|ROMAK|Banor i Romës së lashtë ose i perandorisë së saj.
+2|ATLAS|Libër me harta ose titani që mban qiellin.
+2|NIL|Lumi që përshkon Egjiptin.
+2|DANUB|Lumi që kalon në Vjenë, Budapest dhe Beograd.
+2|TIBËR|Lumi që kalon në Romë.
+2|AMAZONË|Lumë i madh i Amerikës së Jugut.
+2|ALPE|Vargmal europian ku ndodhet Mont Blanc.
+2|SAHARA|Shkretëtira e madhe në Afrikën veriore.
+2|EVEREST|Maja më e lartë mbi nivelin e detit.
+2|ETNA|Vullkan aktiv në Sicili.
+2|OLIMP|Mali grek ku, sipas mitologjisë, banonin perënditë.
+2|OSLO|Kryeqyteti i Norvegjisë.
+2|VJENË|Kryeqyteti i Austrisë.
+2|PRAGË|Kryeqyteti i Çekisë.
+2|LISBONË|Kryeqyteti i Portugalisë.
+2|SOFJE|Kryeqyteti i Bullgarisë.
+2|ANKARA|Kryeqyteti i Turqisë.
+2|KAJRO|Kryeqyteti i Egjiptit.
+2|TOKIO|Kryeqyteti i Japonisë.
+2|PEKIN|Kryeqyteti i Kinës.
+2|OTAVË|Kryeqyteti i Kanadasë.
+2|DUBLIN|Kryeqyteti i Irlandës.
+2|RIGË|Kryeqyteti i Letonisë.
+2|MINSK|Kryeqyteti i Bjellorusisë.
+2|ATHINË|Qyteti i Akropolit dhe Partenonit.
+2|KUBË|Shteti ishullor me kryeqytet Havanën.
+2|PERU|Shteti ku ndodhet Machu Picchu.
+2|SICILI|Ishulli i madh italian ku ndodhet Etna.
+2|KRETË|Ishulli më i madh grek.
+2|HARAÇ|Pagesë ose taksë e detyruar në periudha historike.
+2|DOGANË|Institucion që kontrollon mallrat në kufi.
+2|ARKIV|Vend ku ruhen dokumentet historike.
+2|MUZE|Vend ku ekspozohen objekte me vlerë kulturore.
+2|MONEDHË|Mjet pagese prej metali ose njësia monetare e një vendi.
+2|HARTË|Paraqitje grafike e një territori në shkallë të zvogëluar.
+2|ORBITË|Trajektorja e një trupi qiellor rreth një tjetri.
+2|MARS|Planeti i njohur si planeti i kuq.
+2|VENUS|Planeti i dytë nga Dielli.
+2|SATURN|Planeti i famshëm për unazat e tij.
+2|URAN|Planeti i shtatë nga Dielli.
+2|NEPTUN|Planeti më i largët nga Dielli ndër tetë planetët.
+2|PLUTON|Planet xhuxh, dikur i klasifikuar si planeti i nëntë.
+2|ATOM|Njësia bazë e një elementi kimik.
+2|PROTON|Grimcë e bërthamës atomike me ngarkesë pozitive.
+2|FOTON|Kuanti i rrezatimit elektromagnetik.
+2|METAN|Gaz me formulën CH₄.
+2|OZON|Formë e oksigjenit me tri atome për molekulë.
+2|AZOT|Gazi që përbën pjesën më të madhe të atmosferës.
+2|HELIUM|Gazi i lehtë që përdoret në balona.
+2|NEON|Gaz fisnik që përdoret në ndriçime reklamuese.
+2|BAKËR|Metal i kuqërremtë, përcjellës i mirë i elektricitetit.
+2|ZINK|Metal me simbolin kimik Zn.
+2|ARGJEND|Metal i çmuar me simbolin Ag.
+2|PLUMB|Metal i rëndë me simbol Pb.
+2|KARBON|Elementi me simbol C, bazë e kimisë organike.
+2|AVULL|Gjendja e gaztë e ujit.
+2|LENTE|Pjesë optike që përqendron ose shpërndan dritën.
+2|PRIZË|Pika ku lidhet spina elektrike.
+2|RRYMË|Lëvizja e ngarkesave elektrike.
+2|VOLT|Njësia e tensionit elektrik.
+2|VAT|Njësia e fuqisë.
+2|RADAR|Pajisje që përdor valë radio për zbulimin e objekteve.
+2|LASER|Burim drite me rreze shumë të përqendruara.
+2|PIKSEL|Njësia më e vogël e një imazhi digjital raster.
+2|BIT|Njësi informacioni me dy vlera të mundshme.
+2|BYTE|Njësi informacioni prej tetë bitësh, në anglisht.
+2|KOD|Sistem shenjash për përfaqësimin e informacionit.
+2|MODEM|Pajisje që modulon dhe demodulon sinjalin.
+2|ROBOT|Makinë që kryen veprime të programuara.
+2|SENSOR|Pajisje që zbulon një madhësi fizike.
+2|VIRUS|Agjent infektiv që shumëfishohet brenda qelizave të gjalla.
+2|VAKSINË|Preparat që stërvit sistemin imunitar kundër një sëmundjeje.
+2|QELIZË|Njësia bazë strukturore e organizmave të gjallë.
+2|ENZIMË|Molekulë biologjike që përshpejton reaksionet.
+2|HORMON|Lëndë sinjalizuese e prodhuar në organizëm.
+2|VENË|Enë që sjell gjakun drejt zemrës.
+2|ARTERIE|Enë që çon gjakun larg zemrës.
+2|AORTË|Arteria më e madhe e trupit.
+2|TRU|Organi kryesor i sistemit nervor.
+2|NEURON|Qelizë e specializuar për transmetimin e impulseve nervore.
+2|FOSIL|Mbetje ose gjurmë e ruajtur e një organizmi të lashtë.
+2|LAVË|Magma pasi del në sipërfaqen e Tokës.
+2|MAGMË|Shkëmb i shkrirë nën sipërfaqen e Tokës.
+2|DELTË|Formë toke që krijohet nga sedimentet në grykëderdhjen e një lumi.
+2|OAZ|Vend me ujë dhe bimësi në shkretëtirë.
+2|GEJZER|Burim i nxehtë që hedh periodikisht ujë lart.
+2|KLIMË|Gjendja tipike afatgjatë e motit në një rajon.
+2|ZENIT|Pika e qiellit drejt mbi kokën e vëzhguesit.
+2|NADIR|Pika qiellore e kundërt me zenitin.
+2|EKO|Përsëritje e tingullit pas pasqyrimit të tij.
+2|RITËM|Renditje e rregullt e thekseve ose e kohëve në muzikë.
+2|OPERA|Vepër skenike ku rolet kryesisht këndohen.
+2|TENOR|Zë i lartë mashkullor në këndimin klasik.
+2|BAS|Zëri më i ulët mashkullor.
+2|VIOLINË|Instrument me katër tela, që luhet zakonisht me hark.
+2|HARPË|Instrument me shumë tela që tërhiqen me gishta.
+2|FUGË|Kompozim ku një temë muzikore imitohet nga zëra të ndryshëm.
+2|SONET|Poezi tradicionale me katërmbëdhjetë vargje.
+2|ROMAN|Vepër e gjatë letrare në prozë.
+2|FABULË|Tregim i shkurtër me moral, shpesh me kafshë.
+2|POEMË|Vepër poetike zakonisht e gjatë.
+2|EPITET|Përcaktim shprehës që i shtohet një emri në letërsi.
+2|RIMË|Përputhja e tingujve në fund të vargjeve.
+2|DRAMË|Vepër letrare e shkruar për t'u luajtur në skenë.
+2|SKEÇ|Pjesë e shkurtër humoristike skenike.
+2|SHTAB|Qendër drejtuese e një njësie ushtarake.
+2|DERBI|Ndeshje mes skuadrave rivale, shpesh nga i njëjti qytet.
+2|SËRF|Sporti i rrëshqitjes mbi dallgë me dërrasë.
+2|KARATE|Art luftarak japonez që njihet për goditjet me duar e këmbë.
+2|JUDO|Sport luftarak japonez me hedhje dhe kapje.
+2|GOLF|Sport ku topi futet në vrima me shkopinj.
+2|SHAH|Lojë strategjie me mbret, mbretëreshë dhe figura të tjera.
+2|MAT|Pozicioni përfundimtar në shah kur mbreti nuk shpëton.
+2|PION|Figura më e vogël në shah, që përparon përpara.
+2|MEDALJE|Çmim metalik që u jepet fituesve në gara.
+3|EPIR|Emërtimi historik i rajonit antik në jug të Ilirisë.
+3|DARDAN|Pjesëtar i popullsisë së lashtë të Dardanisë.
+3|TAULANT|Pjesëtar i një fisi ilir që banonte pranë Adriatikut.
+3|ARDIAN|Pjesëtar i fisit ilir të lidhur me mbretërinë e Agronit.
+3|PIRRO|Mbreti i Epirit nga i cili vjen shprehja «fitore pirrike».
+3|APOLONI|Qyteti antik pranë Fierit, i emërtuar sipas perëndisë Apolon.
+3|BYLIS|Qytet antik ilir pranë Hekalit në Mallakastër.
+3|AMANTIA|Qytet antik pranë fshatit Ploçë në Vlorë.
+3|FENIQ|Vendbanim pranë Sarandës me rrënoja të qytetit antik të Foinikes.
+3|ULPIANË|Qytet i lashtë romak pranë Graçanicës.
+3|BUDI|Mbiemri i autorit të «Doktrinës së Kërshtenë».
+3|FRASHËR|Fshati i origjinës së tre vëllezërve rilindës.
+3|ASDREN|Pseudonimi i autorit të tekstit të himnit shqiptar.
+3|MJEDA|Mbiemri i autorit të poemës «Andrra e jetës».
+3|KUTELI|Pseudonimi letrar i Mitrush Paskos.
+3|AGOLLI|Mbiemri i autorit të «Shkëlqimi dhe rënia e shokut Zylo».
+3|GJONI|Mbiemri i kompozitorit Simon, autor i «Luleborës».
+3|TOLE|Mbiemri i kompozitorit dhe studiuesit të muzikës Vasil.
+3|MARUBI|Mbiemri i familjes së fotografëve të njohur shkodranë.
+3|ONUFRI|Piktor ikonash shqiptar i shekullit XVI.
+3|GJON|Emri i Buzukut, autorit të librit të parë shqip të njohur deri sot.
+3|EPIKË|Gjini letrare që rrëfen ngjarje, shpesh heroike.
+3|LIRIKË|Gjini letrare ku shprehen ndjenja dhe përjetime vetjake.
+3|SATIRË|Shkrim që kritikon veset përmes humorit dhe ironisë.
+3|IRONI|Figurë ku thuhet e kundërta e asaj që nënkuptohet, shpesh për tallje.
+3|ALUZION|Referim i tërthortë ndaj një ngjarjeje ose vepre.
+3|ELIPSË|Heqje e një pjese të fjalisë që kuptohet nga konteksti.
+3|ANAFORË|Përsëritja e së njëjtës fjalë në fillim të njësive të njëpasnjëshme.
+3|ANTONIM|Fjalë me kuptim të kundërt me një tjetër.
+3|SINONIM|Fjalë me kuptim të njëjtë ose të afërt me një tjetër.
+3|MORFEMË|Njësia më e vogël gjuhësore që ka kuptim ose funksion gramatikor.
+3|FONEMË|Njësi tingullore që dallon kuptimin e fjalëve.
+3|DIALEKT|Variant krahinor i një gjuhe.
+3|GEGË|Emërtimi i folësve të dialektit verior të shqipes.
+3|TOSKË|Emërtimi i folësve të dialektit jugor të shqipes.
+3|NYJË|Fjalë a pjesëz gramatikore, si «i», «e», «të», «së».
+3|FOLJE|Pjesë e ligjëratës që shpreh veprim ose gjendje.
+3|AFIKS|Element që i bashkëngjitet rrënjës së fjalës.
+3|ILIADE|Eposi homerik për një pjesë të luftës së Trojës.
+3|ODISE|Heroi grek që u kthye në Itakë pas udhëtimeve të gjata.
+3|ITAKË|Ishulli grek i lidhur me mbretërinë e Odiseut.
+3|HOMER|Poeti të cilit i atribuohen «Iliada» dhe «Odisea».
+3|EZOP|Tregimtar antik i njohur për fabulat.
+3|VIRGJIL|Poeti romak që shkroi «Eneidën».
+3|DANTE|Emri i autorit të «Komedisë Hyjnore».
+3|GOETHE|Mbiemri i autorit gjerman të «Faustit».
+3|ORUELL|Mbiemri letrar i autorit të romanit «1984», në shqip.
+3|KAFKA|Mbiemri i autorit të «Metamorfozës».
+3|VERN|Mbiemri i Zhylit, autorit të «Rreth botës për 80 ditë», në shqip.
+3|TESLA|Mbiemri i Nikollës, nga i cili emërtohet njësia e induksionit magnetik.
+3|NJUTON|Mbiemri i fizikanit të lidhur me ligjet klasike të lëvizjes, në shqip.
+3|PASKAL|Njësia SI e presionit.
+3|XHAUL|Njësia SI e energjisë, në shqip.
+3|AMPER|Njësia SI e intensitetit të rrymës elektrike.
+3|HERC|Njësia SI e frekuencës.
+3|KELVIN|Njësia bazë SI e temperaturës termodinamike.
+3|MOL|Njësia SI e sasisë së lëndës.
+3|KANDELA|Njësia SI e intensitetit të dritës.
+3|IZOTOP|Atom i të njëjtit element me numër të ndryshëm neutronesh.
+3|KUARK|Grimcë elementare që përbën, ndër të tjera, protonet.
+3|LEPTON|Familje grimcash elementare ku bën pjesë elektroni.
+3|BOZON|Grimcë me spin të plotë.
+3|FUZION|Bashkim i bërthamave atomike më të lehta.
+3|FISION|Ndarje e një bërthame të rëndë atomike.
+3|ANODË|Elektroda ku zhvillohet oksidimi.
+3|KATODË|Elektroda ku zhvillohet reduktimi.
+3|JON|Atom ose molekulë me ngarkesë elektrike.
+3|KOBALT|Elementi kimik me numër atomik 27.
+3|NIKEL|Elementi kimik me simbol Ni.
+3|KROM|Metal me simbol Cr, i përdorur për veshje antikorrozive.
+3|KALIUM|Elementi me simbol K.
+3|NATRIUM|Elementi me simbol Na.
+3|LITIUM|Elementi më i lehtë metalik.
+3|BOR|Elementi me simbol B dhe numër atomik 5.
+3|FLUOR|Elementi halogjen me numër atomik 9.
+3|BROM|Halogjen që është i lëngshëm në temperaturë dhome.
+3|JOD|Element i domosdoshëm për prodhimin e hormoneve tiroide.
+3|ARGON|Gaz fisnik me numër atomik 18.
+3|RADON|Gaz fisnik radioaktiv me simbol Rn.
+3|KRIPTON|Gaz fisnik me simbol Kr.
+3|SILIC|Elementi gjysmëpërcjellës me simbol Si.
+3|FOSFOR|Elementi me simbol P dhe numër atomik 15.
+3|ARSEN|Metaloid me simbol As.
+3|TITAN|Metal i lehtë dhe rezistent me simbol Ti.
+3|OSMIUM|Element shumë i dendur me simbol Os.
+3|ACID|Lëndë që, sipas Brønsted-Lowry, dhuron protone.
+3|BAZË|Lëndë që, sipas Brønsted-Lowry, pranon protone.
+3|ETAN|Hidrokarbur me formulën C₂H₆.
+3|PROPAN|Hidrokarbur me formulën C₃H₈.
+3|BUTAN|Hidrokarbur me formulën C₄H₁₀.
+3|BENZEN|Hidrokarbur aromatik me formulën C₆H₆.
+3|ETANOL|Alkool me formulën C₂H₅OH.
+3|ACETON|Tretës organik që përdoret edhe për heqjen e manikyrit.
+3|KETON|Përbërje organike me grup karbonil mes dy grupeve karbonike.
+3|ALDEHID|Përbërje organike me grupin funksional –CHO.
+3|HASH|Në informatikë, vlerë fikse e nxjerrë nga të dhënat me një funksion përmbledhës.
+3|LINUX|Bërthamë sistemi operativ e krijuar nga Linus Torvalds.
+3|UNIX|Familje sistemesh operative me origjinë në Bell Labs.
+3|HTML|Shkurtesa e gjuhës së shënjimit të faqeve web.
+3|BIOS|Firmware tradicional për nisjen e një kompjuteri.
+3|ASCII|Standard kodimi i shkronjave dhe shenjave me 7 bit.
+3|PIKSEL|Element i adresueshëm i rrjetës së një imazhi raster.
+3|CACHE|Memorie e shpejtë që ruan përkohësisht të dhëna të përdorura shpesh.
+3|FIBËR|Material i hollë që, në komunikime optike, përcjell dritën.
+3|SINAPSË|Zona ku një neuron i transmeton sinjal një qelize tjetër.
+3|AKSON|Zgjatim i neuronit që përcjell impulse larg trupit qelizor.
+3|MITOZË|Ndarja qelizore që zakonisht ruan numrin e kromozomeve.
+3|MEJOZË|Ndarje qelizore që përgjysmon numrin e kromozomeve.
+3|ARN|Shkurtesa shqip e acidit ribonukleik.
+3|ADN|Shkurtesa shqip e acidit dezoksiribonukleik.
+3|GJEN|Njësi e trashëgimisë biologjike që përmban informacion gjenetik.
+3|PLAZMË|Pjesa e lëngshme e gjakut ose gaz i jonizuar.
+3|SËRUM|Lëngu i gjakut pasi hiqen qelizat dhe faktorët e mpiksjes të konsumuar.
+3|RETINË|Shtresa e syrit që përmban qeliza të ndjeshme ndaj dritës.
+3|IRIS|Pjesa me ngjyrë e syrit që rregullon madhësinë e bebëzës.
+3|FEMUR|Kocka e kofshës.
+3|TIBIA|Kocka e madhe e pjesës së poshtme të këmbës.
+3|HUMERUS|Kocka e krahut nga shpatulla deri te bërryli.
+3|ULNA|Një nga dy kockat e parakrahut, në anën e gishtit të vogël.
+3|RADIUS|Kocka e parakrahut në anën e gishtit të madh.
+3|ENDEMIK|Që gjendet natyrshëm vetëm në një zonë të caktuar.
+3|BIOMË|Rajon i gjerë ekologjik me klimë dhe bimësi karakteristike.
+3|TAIGË|Pylli boreal i dominuar nga halorët.
+3|TUNDËR|Biomë e ftohtë, zakonisht pa pemë.
+3|SAVANË|Biomë me bar dhe pemë të shpërndara.
+3|BAZALT|Shkëmb magmatik efuziv, zakonisht me ngjyrë të errët.
+3|GRANIT|Shkëmb magmatik intruziv me kristale të dukshme.
+3|MERMER|Shkëmb metamorfik i formuar nga gëlqerorë.
+3|KUARC|Mineral me formulën SiO₂.
+3|KALCIT|Mineral me formulën CaCO₃.
+3|MIKË|Grup mineralesh me ndarje në fletë të holla.
+3|OPAL|Mineral guri të çmuar me silicë të hidratuar.
+3|RUBIN|Varieteti i kuq i korundit.
+3|SAFIR|Varietet i korundit, zakonisht blu.
+3|ATOL|Ishull koralor në formë unaze rreth një lagune.
+3|FJORD|Gji detar i ngushtë e i thellë, i formuar nga akullnajat.
+3|TAJFUN|Ciklon tropikal në Paqësorin veriperëndimor.
+3|MONSUN|Erë sezonale që ndryshon drejtim gjatë vitit.
+3|ALBEDO|Pjesa e rrezatimit që një sipërfaqe e pasqyron.
+3|EKLIPS|Errësim i një trupi qiellor nga një tjetër.
+3|AFEL|Pika e orbitës më larg Diellit.
+3|KUAZAR|Bërthamë galaktike jashtëzakonisht e ndritshme.
+3|PULSAR|Yll neutronik që jep impulse periodike rrezatimi.
+3|NEBULË|Re kozmike gazi dhe pluhuri.
+3|KALDERË|Gropë e madhe vullkanike e formuar shpesh nga shembja.
+3|MANTEL|Shtresa e Tokës midis kores dhe bërthamës.
+3|TROPIK|Paralel i lidhur me kufirin gjeografik të Diellit në zenit.
+3|AZIMUT|Këndi horizontal nga një drejtim referimi, zakonisht veriu.
+3|SFERË|Trup gjeometrik me të gjitha pikat e sipërfaqes njësoj larg qendrës.
+3|KUB|Trup gjeometrik me gjashtë faqe katrore.
+3|KON|Trup me bazë rrethore dhe një kulm.
+3|RREZE|Segment nga qendra e rrethit deri në perimetër.
+3|SINUS|Funksioni trigonometrik që në trekëndëshin kënddrejtë jep raportin katet përballë ndaj hipotenuzës.
+3|KOSINUS|Funksioni trigonometrik që jep raportin e katetit ngjitur ndaj hipotenuzës.
+3|PRIZËM|Trup gjeometrik me dy baza kongruente e paralele.
+3|TEOREMË|Pohim matematik që provohet.
+3|AKSIOMË|Pohim themelor i pranuar pa provë brenda një sistemi.
+2|BURREL|Qyteti kryesor i krahinës së Matit.
+2|KLOS|Qytet i Matit në rrugën drejt Bulqizës.
+2|ERSEKË|Qyteti kryesor i krahinës së Kolonjës.
+2|LUSHNJË|Qyteti ku u mbajt Kongresi i janarit 1920.
+2|PEQIN|Qytet pranë Shkumbinit midis Elbasanit dhe Rrogozhinës.
+2|KAVAJË|Qytet në jug të Durrësit, pranë fushës bregdetare.
+2|MAMURAS|Qytet i bashkisë së Kurbinit, pranë Fushë-Krujës.
+2|LAÇ|Qytet ku ndodhet shenjtërorja e Shna Ndout.
+2|PUKË|Qytet malor mes Shkodrës dhe Kukësit.
+2|RUBIK|Qytet i Mirditës pranë lumit Fan.
+2|HASI|Krahina shqiptare me qendër Krumën.
+2|KRUMË|Qyteti qendër i bashkisë Has.
+2|GOLËM|Zonë bregdetare turistike pranë Kavajës.
+2|VITHKUQ|Fshat malor i Korçës me kisha historike.
+2|QAFË|Kalimi midis dy majave malore.
+2|LURË|Krahinë malore e Dibrës, e njohur për liqenet akullnajore.
+2|GRAMSH|Qytet në luginën e Devollit.
+2|MORAVË|Mali në lindje të qytetit të Korçës.
+2|SHARR|Vargmal në jug të Kosovës dhe veriperëndim të Maqedonisë së Veriut.
+2|PEJË|Qytet i Kosovës pranë Grykës së Rugovës.
+2|GJILAN|Qytet i Anamoravës në Kosovë.
+2|VUSHTRI|Qytet i Kosovës i njohur për urën e vjetër të gurit.
+2|ISTOG|Qytet në veriperëndim të Rrafshit të Dukagjinit.
+2|DEÇAN|Qytet i Kosovës në rrëzë të Bjeshkëve të Nemuna.
+2|RUGOVË|Krahinë malore pranë Pejës, e njohur për grykën.
+2|ULQIN|Qytet bregdetar në Mal të Zi me popullsi të konsiderueshme shqiptare.
+2|TETOVË|Qytet në Maqedoninë e Veriut ku ndodhet Xhamia e Larme.
+2|STRUGË|Qytet në dalje të Drinit të Zi nga Liqeni i Ohrit.
+2|NDER|Marrëdhënie me respektin dhe dinjitetin në shprehjen «fjala e ...».
+2|TRIM|Njeri që nuk trembet lehtë nga rreziku.
+2|DASMA|Festa e martesës, në trajtën e shquar.
+2|SOFËR|Tryezë tradicionale, zakonisht e ulët.
+2|QILIM|Shtroje e endur që përdoret për zbukurim dhe mbulim dyshemeje.
+2|SHTAMË|Enë tradicionale prej balte për ujë.
+2|PËLHURË|Material që përftohet duke endur fije.
+2|NUSË|Gruaja ditën e martesës së saj.
+2|DHËNDËR|Burri në raport me prindërit e bashkëshortes.
+2|KËSULË|Mbulesë koke në traditën popullore.
+2|ZALL|Grimca gurësh të rrumbullakosur pranë lumenjve.
+2|FAN|Lumi që formohet nga Fani i Madh dhe Fani i Vogël.
+2|TUNEL|Kalimi i ndërtuar nën tokë ose nëpër mal.
+2|SHTEG|Rrugicë e ngushtë për këmbësorë në natyrë.
+2|BARDHI|Mbiemri i Frangut, autor i fjalorit latinisht-shqip më 1635.
+2|NDRE|Emri i poetit Mjeda.
+2|FATOS|Emri i Kongolit, shkrimtar shqiptar.
+2|DRITËRO|Emri i Agollit, autor i «Komisari Memo».
+2|MUSINE|Emri i shkrimtares Kokalari.
+2|ILIRË|Popullsitë e lashta që lidhen me historinë e Shqipërisë.
+2|MIRËSI|Cilësia e dikujt që vepron me dashamirësi.
+2|MALL|Ndjenja e mungesës së një njeriu ose vendi të dashur.
+2|KRENARI|Ndjenja që përjeton njeriu për një arritje të vlefshme.
+2|FESTË|Ditë ose rast që kremtohet.
+2|KUJTIM|Përfytyrim i një ngjarjeje të kaluar që mbetet në mendje.
+2|GËZIM|Ndjenja e lumturisë kur ndodh diçka e mirë.
+3|DYRRAH|Emërtimi i lashtë i Durrësit, në formën e shqipëruar.
+3|ARDIT|Emri i këngëtarit Gjebrea.
+3|TONIN|Emri i kompozitorit Harapi.
+3|ÇESK|Emri i kompozitorit Zadeja.
+3|LORO|Emri i aktorit Kovaçi.
+3|SANDËR|Emri i aktorit Prosi.
+3|NAIM|Emri i aktorit Frashëri që luajti te «Tana».
+3|BESIM|Emri i aktorit Levonja.
+3|PIKË|E vogël në fund të fjalisë; e vlefshme edhe në tabelën e rezultateve.
+3|HARK|Mund të jetë pjesë e një rrethi, armë ose vegël e violinistit.
+3|FLETË|Mund të jetë pjesë e një libri ose e një peme.
+3|PORTË|E kalon për të hyrë; futbollisti e synon për të shënuar.
+3|KRAH|Pjesë e trupit dhe anë e një ndërtese.
+3|RRËNJË|E ka pema, por e kërkojmë edhe në algjebër.
+3|MALL|Shitet në treg, por ndihet edhe për atdheun.
+3|ÇELËS|Hap derën, por mund të tregojë edhe zgjidhjen e një problemi.
+3|KOKË|E ka njeriu, e ka lakra dhe gjendet në fillim të një dokumenti.
+3|KAPAK|Mbulon tenxheren dhe lidh faqet e një libri.
+3|NOTË|Vlerëson nxënësin dhe shënon një tingull muzikor.
+3|KURORË|E mban monarku, por mund të përbëhet edhe nga lule.
+3|BISHT|E ka macja, por edhe luga.
+3|URË|Ndërtim që lidh brigjet; figurativisht, lidh edhe njerëzit.
+3|BURIM|Dalin prej tij uji dhe, në kuptim figurativ, informacioni.
+3|RRJETË|E përdor peshkatari dhe mund ta ketë edhe porta e futbollit.
+3|MENDJE|Nuk shihet, por me të arsyetojmë.
+3|HIJE|Na ndjek kur ka dritë, por nuk bën zhurmë.
+3|JEHONË|Të kthen zërin pa të dhënë përgjigje.
+3|HESHTJE|Gjendje që prishet sapo dikush bën zhurmë.
+3|KOHË|Nuk ndalet, edhe kur e ndalim orën.
+3|DJE|Ishte sot një ditë më parë.
+3|NESËR|Bëhet sot sapo të kalojë mesnata.
+3|GJURMË|Shenjë e lënë nga dikush që ka kaluar.
+3|BALADË|Këngë ose poezi rrëfimtare, shpesh me ngjarje dramatike.
+3|TREGIM|Gjini e shkurtër narrative në prozë.
+3|KUMTESË|Paraqitje e shkurtër shkencore në një takim akademik.
+3|TEZË|Pohim që mbrohet me argumente ose punim shkencor.
+3|ETIKË|Degë e filozofisë që studion moralin dhe veprimin e drejtë.
+3|MORAL|Tërësia e normave që dallojnë të mirën nga e keqja.
+3|LOGJIKË|Disiplinë që studion format dhe rregullat e arsyetimit të vlefshëm.
+3|VIRTYT|Cilësi e lartë morale e njeriut.
+3|IRONIK|Që shpreh ironi, në gjininë mashkullore.
+3|PARODI|Imitim humoristik ose kritik i një vepre.
+3|ORATOR|Njeri i aftë në artin e të folurit para publikut.
+3|ALMANAK|Botim periodik me shënime të përmbledhura mbi tema të ndryshme.
+3|ARKAIK|I vjetruar, i përket një periudhe të hershme.
+3|AMANET|Porosi e lënë me besim, shpesh para vdekjes.
+3|VAKËF|Pasuri e kushtuar për qëllime fetare ose bamirësie sipas traditës islame.
+3|TEQE|Vend kulti i një tarikati, për shembull i bektashinjve.
+3|SHEH|Udhëheqës shpirtëror në disa tradita sufiste.
+3|ABAT|Drejtues i një abacie.
+3|IKONË|Paraqitje fetare e shenjtë karakteristike e traditës lindore të krishterë.
+3|AFRESK|Pikturë murale e bërë mbi suva të freskët.
+3|MOZAIK|Pamje e krijuar nga vendosja e copëzave me ngjyra.
+3|KOLONË|Shtyllë arkitekturore, por edhe rresht vertikal në tabelë.
+3|FRIZË|Brez zbukurues horizontal në arkitekturën klasike.
+3|KUPOLË|Mbulesë arkitektonike e lakuar në trajtë kubeje.
+3|OBELISK|Monument i lartë katërfaqësh me majë piramidale.
+3|GJEÇOVI|Mbiemri i mbledhësit të Kanunit të Lekë Dukagjinit.
+3|SHKRELI|Mbiemri i poetit kosovar Azem.
+3|AZEM|Emri i poetit Shkreli.
+3|MARTIN|Emri i Camajt, poet dhe gjuhëtar shqiptar.
+3|CAMAJ|Mbiemri i poetit dhe gjuhëtarit Martin.
+3|ÇAJUPI|Pseudonimi letrar i poetit Andon Zako.
+3|ANDON|Emri i Zako Çajupit.
+3|ZAKO|Mbiemri i poetit Andon, i njohur si Çajupi.
+3|LEKË|Emri i Dukagjinit me të cilin lidhet kanuni zakonor.
+3|HAMZA|Emri i Kastriotit, nipit të Skënderbeut.
+3|DONIKË|Emri i bashkëshortes së Skënderbeut.
+3|MAMICË|Emri i motrës së Skënderbeut.
+3|VOJSAVË|Emri i nënës së Skënderbeut.
+3|MUJO|Personazhi i këngëve të kreshnikëve, vëllai i Halilit.
+3|HALIL|Vëllai i Mujit në epikën popullore shqiptare.
+3|BALOZ|Përbindësh ose kundërshtar i fuqishëm në këngët e kreshnikëve.
+3|ZANË|Qenie mitologjike femërore e maleve në folklorin shqiptar.
+3|ORË|Qenie mitologjike mbrojtëse që lidhet me fatin e njeriut në folklorin shqiptar.
+3|KUÇEDËR|Përbindësh i mitologjisë popullore shqiptare.
+3|DRANGUA|Hero mitik që lufton kuçedrën në folklorin shqiptar.
+3|BESNIK|Njeri që nuk e tradhton besimin e dhënë.
+3|MËRI|Ndjenjë zemërimi ose pakënaqësie që zgjat.
+3|DERT|Shqetësim i madh shpirtëror, hall.
+3|MËKAT|Veprim që bie ndesh me një normë fetare.
+3|BRAVË|Mekanizëm që nuk hapet pa çelës.
+3|SHOSHË|Vegël me rrjetë që ndan kokrrat sipas madhësisë.
+3|TIRQA|Veshje tradicionale për këmbët, zakonisht prej shajaku.
+3|SHAJAK|Pëlhurë leshi e trashë dhe e ngjeshur.
+3|GËZOF|Lëkurë kafshe me qime, e përdorur edhe për veshje.
+3|DYSHEK|Pjesa e butë e shtratit mbi të cilën flemë.
+3|SËNDUK|Arkë e madhe, zakonisht prej druri, për ruajtjen e rrobave.
+3|MANDIL|Copë pëlhure që vihet para rrobave për t'i mbrojtur.
+3|KANDIL|Enë ose llambë e vjetër që ndriçon duke djegur vaj.
+3|TAS|Enë e rrumbullakët e thellë.
+3|KUSI|Enë e thellë metalike për zierjen e ushqimit.
+3|KULAÇ|Bukë e rrumbullakët, zakonisht e vogël.
+3|SHKABË|Shpend grabitqar i madh; përdoret edhe si simbol kombëtar.
+3|GACË|Copë qymyri ose druri që digjet pa flakë.
+3|PRUSH|Thëngjij të ndezur pa flakë të madhe.
+3|KAPTINË|Pjesë e veçantë e një libri, kapitull.
+3|KUVEND|Mbledhje për të diskutuar dhe marrë vendime.
+3|ARBËRI|Emri historik i vendit të arbërve.
+3|DRISHT|Qendër mesjetare pranë Shkodrës, me kala historike.
+3|SARDË|Qytet mesjetar, rrënojat e të cilit gjenden në ishullin e Shurdhahut.
+3|EDEN|Kopshti biblik i Adamit dhe Evës.
+3|NOE|Personazhi biblik që ndërtoi arkën e madhe.
+3|KAIN|Sipas Biblës, vëllai që vrau Abelin.
+3|ABEL|Sipas Biblës, djali i Adamit dhe Evës i vrarë nga Kaini.
+3|JUDA|Dishepulli që, sipas Ungjijve, tradhtoi Jezusin.
+3|ZEUS|Perëndia kryesore e Olimpit në mitologjinë greke.
+3|HERA|Bashkëshortja e Zeusit dhe perëndeshë e martesës.
+3|ARES|Perëndia greke e luftës.
+3|HERMES|Lajmëtari i perëndive të Olimpit.
+3|HADES|Perëndia greke e botës së të vdekurve.
+3|KRONOS|Titani që, sipas mitologjisë greke, ishte babai i Zeusit.
+3|SELENË|Perëndesha greke e Hënës.
+3|HELIOS|Personifikimi hyjnor i Diellit në mitologjinë greke.
+3|ORFE|Muzikanti mitik që zbriti në botën e nëndheshme për Euridikën.
+3|MIDAS|Mbreti mitik që e kthente në ar gjithçka që prekte.
+3|IKAR|Personazhi mitik që fluturoi tepër pranë Diellit.
+3|EDIP|Mbreti mitik i Tebës që zgjidhi enigmën e Sfinksit.
+3|NEKTAR|Pija e perëndive në mitologjinë greke.
+3|HIDRË|Përbindësh mitik me shumë koka të rigjenerueshme.
+3|ARGO|Anija mitike e Jasonit dhe argonautëve.
+3|ELVIS|Emri i këngëtarit Presley, i quajtur mbreti i rock and roll-it.
+3|CHOPIN|Mbiemri i kompozitorit polak të famshëm për veprat pianistike.
+3|MOZART|Mbiemri i kompozitorit të «Flautës magjike».
+3|VERDI|Mbiemri i kompozitorit të operës «Aida».
+3|AIDA|Opera e Verdit, e vendosur në Egjiptin e lashtë.
+3|KARMEN|Titulli i operës së Georges Bizet.
+3|PICASSO|Mbiemri i piktorit të «Guernica».
+3|MONET|Mbiemri i piktorit francez të «Përshtypje, lindja e diellit».
+3|DALI|Mbiemri i piktorit të orëve të shkrira, Salvador.
+3|RUBENS|Mbiemri i piktorit flamand të periudhës baroke, Peter Paul.
+3|RODIN|Mbiemri i skulptorit të «Mendimtarit».
+3|NOBEL|Mbiemri i shpikësit të dinamitit që themeloi çmimet e famshme.
+3|BELL|Mbiemri i Alexander Grahamit, i lidhur me patentimin e telefonit.
+3|EDISON|Mbiemri i Thomas Alvës, i njohur për zhvillimin e llambës elektrike.
+3|DARVIN|Mbiemri i autorit të «Origjina e llojeve», në shqip.
+3|GALILEO|Emri i astronomit italian Galilei.
+3|KEPLER|Mbiemri i astronomit të ligjeve të lëvizjes planetare.
+3|GAMË|Në muzikë, varg notash të renditura sipas lartësisë së tingullit.
+3|KORDË|Tel i një instrumenti muzikor.
+3|KOPE|Grup kafshësh të së njëjtës specie që qëndrojnë bashkë.
+3|ÇARK|Pajisje për të kapur kafshë ose mekanizëm i armës.
+3|SHKALLË|Ndihmon të ngjitesh, por përdoret edhe për të shprehur nivelin e temperaturës.
+3|KËMBË|E ka njeriu, por edhe tavolina.
+3|FYTYRË|Pjesa e përparme e kokës; figurativisht, nderi i njeriut.
+3|PUHIZË|Erë e lehtë dhe e këndshme.
+3|GJËMË|Ngjarje e rëndë me pasoja tragjike.
+3|DALLGË|Valë e madhe që ngrihet në sipërfaqen e detit.
+3|GJYKIM|Vlerësim që nxirret pas arsyetimit.
+3|VARG|Njësi e poezisë; mund të jetë edhe një seri numrash.
+3|KREU|Pjesa e parë e një libri ose udhëheqësi i një grupi.
+3|MËNGË|Pjesa e këmishës që mbulon krahun.
+3|THARM|Lëndë që nxit fermentimin, në kuptim tradicional.
+3|PENDË|E ka shpendi, por dikur përdorej edhe për shkrim.
+3|DRAPËR|Vegël bujqësore me teh të lakuar për të korrur.
+3|KËRKIM|Veprimi i të kërkuarit; edhe punë shkencore për të zbuluar diçka.

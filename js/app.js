@@ -1,658 +1,110 @@
-let state = GameLogic.createNewState();
-let selectedTimer = null;
-let pickingInterval = null;
-
-const screens = [
-  "homeScreen", "categoryScreen", "playersScreen", "tableScreen",
-  "challengeScreen", "resultScreen", "winnerScreen"
-];
-
-document.addEventListener("DOMContentLoaded", init);
-
-function init() {
-  bindEvents();
-  refreshContinueButton();
-  renderAll();
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app'), overlay=$('#overlay');
+const labels={1:'E lehtë',2:'Mesatare',3:'E vështirë',4:'Mix'};
+const descriptions={1:'Pyetje të përditshme',2:'Njohuri dhe kulturë',3:'Fakte, logjikë dhe fjalë të rralla',4:'Kombinim i të tri niveleve'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let view='home', historyStack=[], activeProfile=null, puzzle=null, attempt=null, guest=false, progressLevel=1, edit=false, cursor=0, feedback=null, feedbackToken=0, installPrompt=null, modalAction=null, scrollPos=0;
+let attemptOwner=null;
+let selection=null, timerLast=Date.now(), toastTimer=null, completedShown=false;
+const profile=()=>data.profiles.find(p=>p.id===activeProfile);
+const signature=()=>'<footer class="signature">Gjeneruar nga <strong>Hello AI Studio</strong></footer>';
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function theme(){document.documentElement.dataset.theme=data.settings.dark?'dark':'light';document.body.classList.toggle('large',data.settings.large);document.querySelector('meta[name=theme-color]').content=data.settings.dark?'#17231e':'#244a3d'}
+function btn(label,action,cls='',attr=''){return '<button class="btn '+cls+'" data-action="'+action+'" '+attr+'>'+label+'</button>'}
+function pageHeader(title,sub='',right=''){return '<header class="topbar"><button class="iconbtn" data-action="back" aria-label="Kthehu" title="Kthehu">‹</button><div class="topcopy"><div class="topname">'+esc(title)+'</div>'+(sub?'<div class="subtle">'+esc(sub)+'</div>':'')+'</div>'+right+'</header>'}
+function heading(t,s=''){return '<h1 class="heading">'+esc(t)+'</h1>'+(s?'<div class="subtle">'+esc(s)+'</div>':'')}
+function levelButtons(action,mix=false,current=0,stats=false){return '<div class="levels">'+[1,2,3,...(mix?[4]:[])].map(n=>'<button class="btn level '+(current===n?'active':'')+'" data-action="'+action+'" data-level="'+n+'"><span class="level-icon l'+n+'">'+(n===4?'↔':n)+'</span><span class="level-copy"><b>'+labels[n]+'</b><small>'+(stats?countDone(profile(),n)+'/'+challengeCount(n)+' sfida':descriptions[n])+'</small></span><span aria-hidden="true">'+(current===n?'✓':'›')+'</span></button>').join('')+'</div>'}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function show(html,bottom=false,action=null){modalAction=action;overlay.hidden=false;overlay.innerHTML='<section class="sheet '+(bottom?'bottom':'')+'" role="dialog" aria-modal="true" aria-label="Opsionet">'+html+'</section>';const focus=overlay.querySelector('button,input');focus?.focus({preventScroll:true})}
+function sheetHead(t){return '<div class="sheet-header"><h2>'+esc(t)+'</h2><button data-action="close" class="iconbtn close" aria-label="Mbyll">×</button></div>'}
+function closeDialog(){overlay.hidden=true;overlay.innerHTML='';modalAction=null}
+function navigate(v,push=true){if(view==='game')persistAttempt();if(push)historyStack.push(view);closeDialog();view=v;render();window.scrollTo(0,0)}
+function back(){if(!overlay.hidden){closeDialog();return}if(view==='game'){persistAttempt();feedback=null;feedbackToken++;edit=false}if(view==='home')return;view=historyStack.pop()||'home';if(view==='game'&&!puzzle)view='play';render();window.scrollTo(0,0)}
+function render(){
+ theme();app.className='app '+(view==='home'?'home':view==='game'?'game':'');
+ const p=profile();
+ if(view==='home'){app.innerHTML='<div class="eyebrow">Hello AI Studio</div><img class="home-logo" src="assets/icons/icon-192.png" alt=""><div class="hero"><h1>Fjalëkryq</h1><p>'+challengeCount()+' sfida shqip. Zbulo fjalët, një shkronjë pas tjetrës.</p></div><div class="stack home-actions">'+btn('▶  Luaj Tani','play','primary')+btn('Si luhet','how')+btn('Na Kontaktoni','contact')+(!isStandalone()?btn('↓  Instalo si aplikacion','install'):'')+btn('⚙  Cilësimet','settings')+'</div>'+signature();return}
+ if(view==='play'){const profiles=[...data.profiles].sort((a,b)=>a.name.localeCompare(b.name,'sq',{sensitivity:'base'}));app.innerHTML=pageHeader('Luaj tani')+heading('Zgjidh lojtarin','Vazhdo lojën tënde ose luaj pa profil.')+'<div class="profilelist">'+profiles.map(p=>'<button class="btn profile" data-action="profile" data-id="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><span>'+esc(p.name)+'<span class="subline">'+labels[p.level]+' · '+countDone(p)+'/'+challengeCount()+' sfida</span></span><span>›</span></button>').join('')+'</div><div class="stack">'+btn('+ Krijo profil të ri','newProfile','primary')+btn('Luaj 1 lojë','guestLevel')+'</div>'+signature();return}
+ if(view==='newProfile'){app.innerHTML=pageHeader('Profil i ri')+heading('Krijo profil')+'<form id="create-form" class="section"><label class="label" for="name">Emri i lojtarit</label><input id="name" class="field" name="name" maxlength="30" required autocomplete="off" placeholder="Shkruaj emrin"><label class="label">Niveli i vështirësisë</label><div class="levels">'+[1,2,3,4].map(n=>'<label class="btn level"><span class="level-icon l'+n+'">'+(n===4?'↔':n)+'</span><span class="level-copy"><b>'+labels[n]+'</b><small>'+descriptions[n]+'</small></span><input type="radio" name="level" value="'+n+'" '+(n===1?'checked':'')+'></label>').join('')+'</div><p id="form-error" class="error"></p><button type="submit" class="btn primary" style="width:100%">Krijo profilin</button></form>'+signature();return}
+ if(view==='guestLevel'){app.innerHTML=pageHeader('Luaj 1 lojë')+heading('Zgjidh nivelin','Rezultati i kësaj loje nuk ruhet.')+levelButtons('guestStart')+signature();return}
+ if(view==='profile'&&p){const done=countDone(p);app.innerHTML=pageHeader(p.name,'Profili i lojtarit')+heading('Mirë se erdhe, '+p.name+'!')+'<div class="section"><b>'+done+' / '+challengeCount()+' sfida të përfunduara</b><div class="progress" style="margin-top:9px"><div style="width:'+done*100/challengeCount()+'%"></div></div><p class="subtle">Niveli: '+labels[p.level]+'</p></div><div class="stack">'+btn('▶  Vazhdo lojën','continue','primary')+btn('Ndrysho vështirësinë','profileLevel')+btn('Kontrollo progresin','progress')+btn('Ndrysho emrin','rename')+btn('Fshi profilin','deleteProfile','danger small')+'</div>'+signature();return}
+ if(view==='profileLevel'&&p){app.innerHTML=pageHeader('Vështirësia')+heading('Zgjidh nivelin','Sfida e mëparshme dhe progresi mbeten të ruajtura.')+levelButtons('setProfileLevel',true,p.level)+signature();return}
+ if(view==='progress'&&p){const done=countDone(p), all=Object.values(p.progress||{}), seconds=all.reduce((s,a)=>s+(a.totalSeconds||a.seconds||0),0), wrong=all.reduce((s,a)=>s+(a.totalMistakes||a.mistakes||0),0), hints=all.reduce((s,a)=>s+(a.totalHints||a.hintCount||0),0), best=Math.min(...all.filter(a=>a.best!=null).map(a=>a.best));app.innerHTML=pageHeader('Progresi i '+p.name)+heading('Statistikat')+'<div class="metrics"><div class="metric"><b>'+done+'/'+challengeCount()+'</b><span>Sfida të përfunduara</span></div><div class="metric"><b>'+Math.round(done*100/challengeCount())+'%</b><span>Progresi total</span></div><div class="metric"><b>'+timeText(seconds)+'</b><span>Koha totale e lojës</span></div><div class="metric"><b>'+wrong+'</b><span>Përgjigje të gabuara</span></div><div class="metric"><b>'+hints+'</b><span>Ndihma të përdorura</span></div><div class="metric"><b>'+(Number.isFinite(best)?timeText(best):'—')+'</b><span>Koha më e mirë</span></div></div>'+heading('Sfidat')+levelButtons('progressLevel',false,0,true)+signature();return}
+ if(view==='matrix'&&p){app.innerHTML=pageHeader(labels[progressLevel]) + heading('Sfidat · '+labels[progressLevel],countDone(p,progressLevel)+' / '+challengeCount(progressLevel)+' të përfunduara')+'<div class="progress"><div style="width:'+(100*countDone(p,progressLevel)/challengeCount(progressLevel))+'%"></div></div><div class="legend"><span><i class="dot" style="background:#c0e5c5"></i>Përfunduar</span><span><i class="dot" style="background:#f5dfaa"></i>Në progres</span><span><i class="dot" style="background:var(--paper);border:1px solid var(--line)"></i>Pa filluar</span></div>'+matrix(progressLevel)+signature();return}
+ if(view==='settings'){app.innerHTML=pageHeader('Cilësimet')+heading('Sipas dëshirës tënde')+'<div class="section">'+[['dark','Modaliteti i errët'],['large','Tekst më i madh'],['sound','Efektet zanore']].map(([k,t])=>'<label class="settings-row"><span>'+t+'</span><input type="checkbox" data-setting="'+k+'" '+(data.settings[k]?'checked':'')+'></label>').join('')+'</div><div class="section"><h2>Ruajtja e profileve</h2><p>Progresi ruhet vetëm në këtë pajisje. Ruaj një kopje përpara se të ndërrosh telefonin ose të fshish të dhënat e shfletuesit.</p><div class="stack">'+btn('Eksporto progresin','export')+btn('Importo progresin','import')+'</div><input id="import-file" type="file" accept=".json,application/json" hidden></div>'+signature();return}
+ if(view==='game'&&puzzle){renderGame();return}
+ if(view==='how'){app.innerHTML=pageHeader('Si luhet')+heading('Rregullat e lojës')+howContent()+signature();return}
+ if(view==='contact'){app.innerHTML=pageHeader('Na Kontaktoni')+heading('Hello AI Studio')+'<div class="section"><h2>Na shkruaj!</h2><p>Për sugjerime, pyetje ose për të raportuar një gabim në fjalëkryq, na kontakto në Instagram.</p><a class="btn primary" href="https://www.instagram.com/hello_ai_studio/" target="_blank" rel="noopener noreferrer">@hello_ai_studio ↗</a></div>'+signature();return}
+ view='home';render()
 }
-
-function bindEvents() {
-  document.getElementById("newGameBtn").addEventListener("click", startNewGame);
-  document.getElementById("continueGameBtn").addEventListener("click", continueGame);
-  const rules = document.getElementById("rulesModal");
-  const fullRules = document.getElementById("fullRules");
-  const toggleRules = document.getElementById("toggleFullRulesBtn");
-  document.getElementById("howToPlayBtn").addEventListener("click", () => {
-    fullRules.classList.add("hidden");
-    toggleRules.setAttribute("aria-expanded", "false");
-    rules.showModal();
-    rules.querySelector(".dialog-body").scrollTop = 0;
-  });
-  document.getElementById("contactBtn").addEventListener("click", () => {
-    document.getElementById("contactModal").showModal();
-  });
-
-  document.querySelectorAll("[data-back]").forEach(btn => {
-    btn.addEventListener("click", () => showScreen(btn.dataset.back));
-  });
-
-  document.querySelectorAll(".category-btn").forEach(btn => {
-    btn.addEventListener("click", () => selectCategory(btn.dataset.category));
-  });
-
-  document.getElementById("ageYesBtn").addEventListener("click", confirmAge);
-  document.getElementById("ageNoBtn").addEventListener("click", () => hideModal("ageModal"));
-
-  document.getElementById("addPlayerBtn").addEventListener("click", addPlayerFromInput);
-  document.getElementById("playerNameInput").addEventListener("keydown", e => {
-    if (e.key === "Enter") addPlayerFromInput();
-  });
-
-  document.querySelectorAll(".round-btn").forEach(btn => {
-    btn.addEventListener("click", () => selectRoundLimit(btn.dataset.rounds));
-  });
-
-  document.getElementById("goTableBtn").addEventListener("click", goToTable);
-  document.getElementById("homeFromTableBtn").addEventListener("click", () => {
-    saveState();
-    showScreen("homeScreen");
-    refreshContinueButton();
-  });
-
-  document.getElementById("startPickBtn").addEventListener("click", startPicking);
-  document.getElementById("goChallengeBtn").addEventListener("click", goToChallenge);
-
-  document.getElementById("truthBtn").addEventListener("click", () => chooseTask("truth"));
-  document.getElementById("dareBtn").addEventListener("click", () => chooseTask("dare"));
-  document.getElementById("rescueBtn").addEventListener("click", useRescue);
-
-  document.getElementById("doneBtn").addEventListener("click", () => completeTask(true));
-  document.getElementById("failedBtn").addEventListener("click", () => completeTask(false));
-
-  document.querySelectorAll(".menu-open").forEach(btn => btn.addEventListener("click", openMenu));
-  document.getElementById("sheetBackdrop").addEventListener("click", closeMenu);
-
-  document.getElementById("changeCategoryBtn").addEventListener("click", () => {
-    closeMenu();
-    showScreen("categoryScreen");
-  });
-
-  document.getElementById("editPlayersBtn").addEventListener("click", () => {
-    closeMenu();
-    document.getElementById("inProgressBadge").classList.remove("hidden");
-    showScreen("playersScreen");
-  });
-
-  document.getElementById("resetScoresBtn").addEventListener("click", () => {
-    closeMenu();
-    if (confirm("Je i sigurt që do t'i kthesh pikët në 0?")) {
-      GameLogic.resetScores(state);
-      saveState();
-      renderAll();
-    }
-  });
-
-  document.getElementById("toggleSurpriseBtn").addEventListener("click", () => {
-    state.surpriseEnabled = !state.surpriseEnabled;
-    saveState();
-    closeMenu();
-    renderMenuLabels();
-  });
-
-  document.getElementById("skipPlayerBtn").addEventListener("click", () => {
-    closeMenu();
-    const item = GameLogic.skipPlayer(state);
-    saveState();
-    renderAll();
-    if (item) showResult(item.label);
-  });
-
-  document.getElementById("quickRulesBtn").addEventListener("click", () => {
-    closeMenu();
-    showModal("quickRulesModal");
-  });
-
-  document.getElementById("finishGameBtn").addEventListener("click", () => {
-    closeMenu();
-    askFinishGame();
-  });
-
-  document.getElementById("goHomeMenuBtn").addEventListener("click", () => {
-    closeMenu();
-    saveState();
-    showScreen("homeScreen");
-    refreshContinueButton();
-  });
-
-  document.getElementById("closeQuickRulesBtn").addEventListener("click", () => hideModal("quickRulesModal"));
-  toggleRules.addEventListener("click", () => {
-    const collapsed = fullRules.classList.toggle("hidden");
-    toggleRules.setAttribute("aria-expanded", String(!collapsed));
-  });
-
-  document.getElementById("winnerBackTableBtn").addEventListener("click", () => {
-    showScreen("tableScreen");
-    renderAll();
-  });
-
-  document.getElementById("winnerNewGameBtn").addEventListener("click", startNewGame);
+function howContent(){return '<div class="section"><h2>1. Përzgjidh pyetjen</h2><p>Prek numrin në fjalëkryq. Kur ka dy drejtime, zgjidh Horizontale ose Vertikale. Pyetja shfaqet poshtë rrjetës.</p><h2>2. Shkruaj fjalën</h2><p>Prek përsëri numrin ose katrorin e zgjedhur për të filluar shkrimin. Përdor tastierën e lojës ose tastierën fizike. Çdo shkronjë zë një katror; p.sh. SH zë dy. E dhe C pranohen edhe për Ë dhe Ç.</p><h2>3. Kontrolli automatik</h2><p>Kur plotëson fjalën, përgjigjja e saktë bëhet jeshile dhe mbetet në rrjetë. E gabuara bëhet e kuqe për dy sekonda dhe fshihet. Shkronjat e konfirmuara nga kryqëzimet ruhen.</p><h2>4. Përdor ndihmën</h2><p>Mund të zbulosh deri në 3 shkronja për çdo sfidë. Zgjidh pyetjen dhe prek Ndihmë.</p><h2>5. Përfundo sfidën</h2><p>Plotëso gjithë rrjetën. Me profilin tënd, sfida, koha, gabimet dhe ndihmat ruhen. Mund të rifillosh sfidën ose të zgjedhësh një tjetër në çdo kohë.</p><h2>6. Lista e pyetjeve</h2><p>Prek Listën e pyetjeve poshtë fjalëkryqit për të parë të gjitha pyetjet horizontale dhe vertikale.</p></div>'}
+function matrix(l){const p=guest?null:profile();return '<div class="matrix">'+PUZZLES.filter(x=>x.level===l).map(x=>{const s=p?.progress?.[x.id],started=s&&(s.seconds||Object.keys(s.confirmed||{}).length||Object.values(s.drafts||{}).some(d=>Object.values(d).some(Boolean)));return '<button class="tile '+(s?.complete?'done':started?'started':'')+'" data-action="choosePuzzle" data-id="'+x.id+'" aria-label="Sfida '+x.number+(s?.complete?', përfunduar':started?', në progres':'')+'">'+(s?.complete?'<span>✓</span>':'')+x.number+'</button>'}).join('')+'</div>'}
+function start(id,{isGuest=false,replay=false,keepView=false}={}){
+ if(!byId[id])return; if(view==='game')persistAttempt();feedback=null;feedbackToken++;closeDialog();guest=isGuest;puzzle=byId[id];const p=profile();
+ attemptOwner=guest?null:activeProfile;
+ if(guest)attempt=makeAttempt();else{if(!p)return;p.progress??={};let prev=p.progress[id];attempt=(replay||!prev)?makeAttempt(prev):prev;p.progress[id]=attempt;p.last=id;save()}
+ selection=attempt.selected&&puzzle.entries.some(e=>keyOf(e)===attempt.selected)?attempt.selected:null;cursor=attempt.cursor||0;edit=false;completedShown=attempt.finished;timerLast=Date.now();
+ if(view!=='game'&&!keepView)historyStack.push(view);view='game';render();window.scrollTo(0,0);if(!attempt.finished)checkComplete()
 }
-
-function startNewGame() {
-  if (StorageService.hasSave()) {
-    const ok = confirm("Ke një lojë të ruajtur. Do ta fshish dhe të nisësh lojë të re?");
-    if (!ok) return;
-  }
-
-  StorageService.clear();
-  state = GameLogic.createNewState();
-  refreshContinueButton();
-  renderAll();
-  showScreen("categoryScreen");
+function showWord(e,startEdit=false,clickCell=null){if(!e)return;selection=keyOf(e);edit=startEdit&&!isSolved(e);const list=cells(e);cursor=clickCell===null?Math.max(0,list.findIndex(i=>!attempt.confirmed[i]&&!attempt.drafts[selection]?.[i])):Math.max(0,list.indexOf(clickCell));if(attempt.confirmed[list[cursor]])cursor=Math.max(0,list.findIndex(i=>!attempt.confirmed[i]));persistAttempt();updateGame();if(edit&&list.every(i=>attempt.confirmed[i]||attempt.drafts[selection]?.[i]))validateWord(e)}
+function renderGame(){
+ const p=profile();app.innerHTML=pageHeader(guest?'Lojë e shpejtë':p?.name||'Lojtari',labels[puzzle.level]+' · Sfida '+puzzle.number,'<button class="iconbtn" data-action="gameMenu" aria-label="Menuja e lojës">☰</button>')+'<div class="game-meta"><span id="game-stat"></span><span class="pill" id="timer">◷ '+timeText(attempt.seconds)+'</span><span class="pill" id="mistakes">Gabime: '+attempt.mistakes+'</span></div><div id="board" class="board" role="group" aria-label="Fjalëkryq 7 me 7"></div><div class="clue-box"><div class="question" id="question"></div><button class="hint" data-action="hint" id="hint"><span class="sun">✦</span>Ndihmë<small id="hint-count"></small></button></div><div class="editbar" id="editbar"></div><div class="keyboard" id="keyboard"></div>'+btn('⌃  Lista e pyetjeve','clueList','list-btn')+signature();
+ updateGame()
 }
-
-function continueGame() {
-  const saved = StorageService.load();
-  if (!saved) return;
-  state = saved;
-  renderAll();
-  if (!state.selectedCategory) return showScreen("categoryScreen");
-  if (GameLogic.activePlayers(state).length < 2) return showScreen("playersScreen");
-  if (GameLogic.getSelectedPlayer(state)) {
-    showScreen("challengeScreen");
-    renderChallengePlayer(GameLogic.getSelectedPlayer(state));
-    if (state.currentTask) return showTask(state.currentTask);
-    document.getElementById("choiceCard").classList.remove("hidden");
-    document.getElementById("taskCard").classList.add("hidden");
-    return;
-  }
-  showScreen("tableScreen");
+function updateGame(){
+ if(view!=='game'||!$('#board'))return;const e=getEntry(), sel=e?cells(e):[], draft=selection?attempt.drafts[selection]||{}:{}, fb=feedback?.cells||[], numbers={};puzzle.entries.forEach(e=>numbers[e.r*7+e.c]=e.n);
+ $('#board').innerHTML=puzzle.grid.flatMap((row,r)=>Array.from(row,(ch,c)=>{const i=r*7+c;if(ch==='#')return '<span class="cell block" aria-hidden="true"></span>';const shown=attempt.confirmed[i]||draft[i]||(feedback?.letters?.[i])||'';let cls='cell';if(sel.includes(i))cls+=' selected';if(edit&&sel[cursor]===i&&!attempt.confirmed[i])cls+=' cursor';if(attempt.revealed[i])cls+=' revealed';if(fb.includes(i))cls+=' '+feedback.kind;return '<button class="'+cls+'" data-action="cell" data-i="'+i+'" aria-label="Rreshti '+(r+1)+', kolona '+(c+1)+(numbers[i]?', numri '+numbers[i]:'')+(shown?', '+shown:'')+'">'+(numbers[i]?'<span class="num">'+numbers[i]+'</span>':'')+'<span class="letter">'+esc(shown)+'</span></button>'})).join('');
+ $('#question').innerHTML=e?'<span class="qmeta">'+e.n+' · '+(e.d==='h'?'Horizontale':'Vertikale')+' · '+e.a.length+' shkronja'+(isSolved(e)?' · ✓ Zgjidhur':'')+'</span><b>'+esc(e.q)+'</b>':'<span class="qmeta">Zgjidh një numër</span><b>Prek një katror me numër për të parë pyetjen.</b>';
+ $('#hint').disabled=!e||isSolved(e)||attempt.hintCount>=3||!!feedback||attempt.finished;$('#hint-count').textContent=(3-attempt.hintCount)+'/3';
+ $('#timer').textContent='◷ '+timeText(attempt.seconds);$('#mistakes').textContent='Gabime: '+attempt.mistakes;$('#game-stat').textContent=puzzle.entries.filter(isSolved).length+'/'+puzzle.entries.length+' fjalë';
+ $('#editbar').innerHTML=attempt.finished?'<span>✓ Sfida është zgjidhur.</span><button class="btn small" data-action="replay">Riluaj</button>':e&&!isSolved(e)?(edit?'<span>Shkruaj përgjigjen</span><button class="btn small" data-action="stopEdit">Mbyll tastierën</button>':'<span>Prek numrin përsëri për të shkruar.</span><button class="btn small" data-action="edit">Shkruaj</button>'):'<span>'+(e?'Përgjigjja është e saktë.':'Zgjidh një pyetje për të nisur.')+'</span>';
+ const rows=['QWERTYUIOP','ASDFGHJKLË','ZXCVBNMÇ'];$('#keyboard').innerHTML=edit&&!attempt.finished?rows.map((row,i)=>'<div class="keyrow">'+[...row].map(c=>'<button class="key" data-action="letter" data-letter="'+c+'" '+(feedback?'disabled':'')+'>'+c+'</button>').join('')+(i===2?'<button class="key del" data-action="erase" aria-label="Fshi shkronjën" '+(feedback?'disabled':'')+'>⌫</button>':'')+'</div>').join(''):'';
 }
-
-function selectCategory(category) {
-  if (category === "couples18" && !state.ageConfirmedThisGame) {
-    showModal("ageModal");
-    return;
-  }
-
-  state.selectedCategory = category;
-  saveState();
-  renderAll();
-  showScreen("playersScreen");
+function tapCell(i){if(feedback||attempt.finished)return;const candidates=puzzle.entries.filter(e=>cells(e).includes(i));if(!candidates.length)return;const current=getEntry(),start=candidates.filter(e=>e.r*7+e.c===i);
+ if(current&&cells(current).includes(i)&&(start.length<2||keyOf(current)===selection)){if(isSolved(current)&&candidates.some(e=>!isSolved(e))){const next=candidates.find(e=>!isSolved(e));showWord(next,false,i);return}showWord(current,true,i);return}
+ const choice=start.length?start:candidates;
+ if(choice.length===2){show(sheetHead('Zgjidh drejtimin')+'<div class="stack">'+choice.map(e=>btn((e.d==='h'?'→ Horizontale':'↓ Vertikale')+' · '+e.n+(isSolved(e)?' ✓':''),'selectDirection','','data-entry="'+keyOf(e)+'"')).join('')+'</div>');return}
+ showWord(choice[0],false,i)
 }
-
-function confirmAge() {
-  state.ageConfirmedThisGame = true;
-  state.selectedCategory = "couples18";
-  hideModal("ageModal");
-  saveState();
-  renderAll();
-  showScreen("playersScreen");
+function audio(ok){if(!data.settings.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ctx=new A();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=ok?660:220;g.gain.setValueAtTime(.055,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.15);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.17);o.onended=()=>ctx.close()}catch{}}
+function clueList(){show(sheetHead('Lista e pyetjeve')+['h','v'].map(d=>'<h3>'+(d==='h'?'Horizontale':'Vertikale')+'</h3><div class="clue-list">'+puzzle.entries.filter(e=>e.d===d).map(e=>'<button class="clue-row '+(isSolved(e)?'done':'')+'" data-action="clueSelect" data-entry="'+keyOf(e)+'"><b>'+e.n+'.</b> '+esc(e.q)+' <small>('+e.a.length+')</small>'+(isSolved(e)?' ✓':'')+'</button>').join('')+'</div>').join(''),true)}
+function install(){if(isStandalone()){toast('Aplikacioni është instaluar.');return}if(installPrompt){const event=installPrompt;installPrompt=null;event.prompt();event.userChoice.then(()=>render());return}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);show(sheetHead('Instalo si aplikacion')+'<p>'+(ios?'Në Safari, prek butonin <b>Share / Ndaj</b>, pastaj <b>Add to Home Screen / Shto në ekranin kryesor</b> dhe konfirmo.':'Në Chrome ose Edge, hap menunë e shfletuesit dhe zgjidh <b>Install app</b> ose <b>Add to Home screen</b>. Në kompjuter, kërko edhe ikonën e instalimit në shiritin e adresës.')+'</p><p class="subtle">Sistemi operativ kërkon konfirmim për të shtuar aplikacionin në ekranin kryesor. Pas instalimit mund ta hapësh si aplikacion dhe ta përdorësh edhe pa internet.</p>'+btn('Në rregull','close','primary'))}
+function confirmAction(title,msg,fn){show(sheetHead(title)+'<p>'+esc(msg)+'</p><div class="stack">'+btn('Po, vazhdo','confirm','primary')+btn('Anulo','close')+'</div>',false,fn)}
+function nextPuzzle(){closeDialog();if(guest){const list=PUZZLES.filter(x=>x.level===puzzle.level&&x.id!==puzzle.id);start(list[Math.floor(Math.random()*list.length)].id,{isGuest:true});return}const p=profile(),n=chooseNext(p,p.level);start(n.id,{replay:!!p.progress[n.id]?.finished})}
+function choosePuzzle(id){if(guest){start(id,{isGuest:true});return}const p=profile(),s=p?.progress[id];const run=(replay=false)=>{if(p.level!==4&&p.level!==byId[id].level){p.level=byId[id].level;save()}start(id,{replay})};if(s?.finished){confirmAction('Sfida e përfunduar','Kjo sfidë është zgjidhur. Dëshiron ta luash përsëri? Rezultati i mëparshëm dhe rekordi ruhen.',()=>run(true));return}run()}
+function fileExport(){let blob=new Blob([JSON.stringify({version:1,...data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fjalekryq-progres.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function importValid(x){if(x?.version!==1||!Array.isArray(x.profiles)||x.profiles.length>100)return false;const ids=new Set(),names=new Set();for(const p of x.profiles){if(typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||p.name.length>30||![1,2,3,4].includes(p.level)||!p.progress||typeof p.progress!=='object'||ids.has(p.id)||names.has(p.name.toLowerCase()))return false;ids.add(p.id);names.add(p.name.toLowerCase());for(const [id,s] of Object.entries(p.progress)){const pu=byId[id];if(!pu||!s||typeof s.confirmed!=='object'||!s.confirmed||typeof s.drafts!=='object'||!s.drafts||!s.revealed||typeof s.revealed!=='object'||!Number.isFinite(s.seconds)||!Number.isFinite(s.mistakes)||!Number.isInteger(s.hintCount)||s.hintCount<0||s.hintCount>3)return false;for(const [i,c] of Object.entries(s.confirmed)){if(!/^(?:[0-9]|[1-4][0-9])$/.test(i)||+i>=49||c!==pu.grid[Math.floor(+i/7)][+i%7]||c==='#')return false}}}return true}
+function selectAction(a,el){
+ const p=profile(),l=Number(el.dataset.level),id=el.dataset.id;
+ switch(a){
+ case'back':back();break;case'close':closeDialog();break;case'confirm':{const fn=modalAction;closeDialog();fn?.();break}
+ case'play':navigate('play');break;case'newProfile':navigate('newProfile');break;case'guestLevel':navigate('guestLevel');break;case'guestStart':{const list=PUZZLES.filter(x=>x.level===l);start(list[Math.floor(Math.random()*list.length)].id,{isGuest:true});break}
+ case'profile':activeProfile=id;guest=false;navigate('profile');break;case'profileLevel':navigate('profileLevel');break;case'setProfileLevel':p.level=l;save();back();break;
+ case'continue':{const n=chooseNext(p,p.level);if(p.progress[n.id]?.finished){confirmAction('Të gjitha sfidat janë përfunduar','Dëshiron të luash përsëri një sfidë?',()=>start(n.id,{replay:true}))}else start(n.id);break}
+ case'progress':navigate('progress');break;case'progressLevel':progressLevel=l;navigate('matrix');break;case'choosePuzzle':if(guest&&!attempt.finished){confirmAction('Ndrysho sfidën','Progresi i lojës së shpejtë nuk ruhet. Të vazhdojmë?',()=>choosePuzzle(id))}else choosePuzzle(id);break;
+ case'rename':show(sheetHead('Ndrysho emrin')+'<form id="rename-form"><label class="label" for="new-name">Emri i ri</label><input class="field" id="new-name" maxlength="30" value="'+esc(p.name)+'" required><p class="error" id="form-error"></p><button type="submit" class="btn primary" style="width:100%">Ruaj emrin</button></form>');break;
+ case'deleteProfile':confirmAction('Fshi profilin','Do të fshihet profili i '+p.name+' dhe të gjithë rezultatet e tij. Ky veprim nuk mund të anulohet.',()=>{data.profiles=data.profiles.filter(x=>x.id!==activeProfile);activeProfile=null;save();back()});break;
+ case'how':navigate('how');break;case'contact':navigate('contact');break;case'settings':navigate('settings');break;case'install':install();break;
+ case'cell':tapCell(Number(el.dataset.i));break;case'selectDirection':case'clueSelect':{const e=puzzle.entries.find(e=>keyOf(e)===el.dataset.entry);closeDialog();showWord(e,false);break}
+ case'edit':showWord(getEntry(),true);break;case'stopEdit':edit=false;persistAttempt();updateGame();break;case'letter':typeLetter(el.dataset.letter);break;case'erase':erase();break;case'hint':hint();break;case'clueList':clueList();break;
+ case'gameMenu':show(sheetHead('Menuja e lojës')+'<div class="stack">'+btn('Ndrysho nivelin','gameLevel')+btn('Ndrysho sfidën','gameChallenges')+btn('Si luhet','gameHow')+btn('Rifillo sfidën','replay')+btn('Cilësimet','gameSettings')+'</div>');break;
+ case'gameLevel':show(sheetHead('Ndrysho nivelin')+levelButtons('gameSetLevel',!guest,guest?puzzle.level:p.level));break;
+ case'gameSetLevel':if(guest){const list=PUZZLES.filter(x=>x.level===l);const run=()=>start(list[Math.floor(Math.random()*list.length)].id,{isGuest:true});if(!attempt.finished)confirmAction('Ndrysho nivelin','Loja e shpejtë nuk ruhet. Të vazhdojmë?',run);else run()}else{p.level=l;save();const n=chooseNext(p,l);start(n.id,{replay:!!p.progress[n.id]?.finished})}break;
+ case'gameChallenges':show(sheetHead('Ndrysho sfidën')+levelButtons('gameMatrixLevel',false,puzzle.level),true);break;
+ case'gameMatrixLevel':show(sheetHead('Sfidat · '+labels[l])+matrix(l),true);break;
+ case'gameHow':show(sheetHead('Si luhet')+howContent(),true);break;
+ case'gameSettings':show(sheetHead('Cilësimet')+[['dark','Modaliteti i errët'],['large','Tekst më i madh'],['sound','Efektet zanore']].map(([k,t])=>'<label class="settings-row"><span>'+t+'</span><input type="checkbox" data-setting="'+k+'" '+(data.settings[k]?'checked':'')+'></label>').join(''));break;
+ case'replay':confirmAction('Rifillo sfidën','Do të fshihen shkronjat e kësaj përpjekjeje. Rezultatet e mëparshme të përfunduara ruhen.',()=>start(puzzle.id,{isGuest:guest,replay:true}));break;
+ case'next':nextPuzzle();break;case'leaveGame':closeDialog();back();break;
+ case'export':fileExport();break;case'import':$('#import-file')?.click();break;
+ }
 }
-
-function addPlayerFromInput() {
-  const input = document.getElementById("playerNameInput");
-  const result = GameLogic.addPlayer(state, input.value);
-
-  if (!result.ok) {
-    alert(result.message);
-    return;
-  }
-
-  input.value = "";
-  saveState();
-  renderAll();
-}
-
-function selectRoundLimit(value) {
-  state.roundLimit = value === "unlimited" ? "unlimited" : Number(value);
-  saveState();
-
-  document.querySelectorAll(".round-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.rounds === String(value));
-  });
-
-  renderRoundStatus();
-}
-
-function goToTable() {
-  document.getElementById("selectedCard").classList.add("hidden");
-  if (!state.selectedCategory) {
-    alert("Zgjidh fillimisht kategorinë.");
-    showScreen("categoryScreen");
-    return;
-  }
-
-  if (GameLogic.activePlayers(state).length < 2) {
-    alert("Duhet të shtosh të paktën 2 lojtarë.");
-    return;
-  }
-
-  saveState();
-  renderAll();
-  showScreen("tableScreen");
-}
-
-function startPicking() {
-  const active = GameLogic.activePlayers(state);
-  if (active.length < 2) {
-    alert("Duhet të kesh të paktën 2 lojtarë aktivë.");
-    return;
-  }
-
-  clearTimeout(selectedTimer);
-  document.getElementById("selectedCard").classList.add("hidden");
-
-  const btn = document.getElementById("startPickBtn");
-  const ring = document.querySelector(".orbit-ring");
-  const chips = [...document.querySelectorAll(".orbit-player")];
-
-  btn.disabled = true;
-  btn.textContent = "...";
-  ring.classList.add("fast");
-  chips.forEach(c => c.classList.remove("selected", "scanning"));
-
-  let idx = 0;
-  let elapsed = 0;
-  const speed = 90;
-  const total = 2100;
-
-  pickingInterval = setInterval(() => {
-    chips.forEach(c => c.classList.remove("scanning"));
-    if (chips[idx]) chips[idx].classList.add("scanning");
-
-    idx = (idx + 1) % chips.length;
-    elapsed += speed;
-
-    if (elapsed >= total) {
-      clearInterval(pickingInterval);
-      pickingInterval = null;
-
-      chips.forEach(c => c.classList.remove("scanning"));
-
-      const selected = GameLogic.pickPlayer(state);
-      if (!selected) return;
-
-      const selectedChip = document.querySelector(`[data-player-id="${selected.id}"]`);
-      if (selectedChip) selectedChip.classList.add("selected");
-
-      document.getElementById("selectedPlayerText").textContent = `${selected.avatar} ${selected.name}`;
-      document.getElementById("selectedCard").classList.remove("hidden");
-
-      btn.disabled = false;
-      btn.textContent = "START";
-      ring.classList.remove("fast");
-
-      saveState();
-
-      selectedTimer = setTimeout(() => {
-        if (!document.getElementById("selectedCard").classList.contains("hidden")) {
-          goToChallenge();
-        }
-      }, 3000);
-    }
-  }, speed);
-}
-
-function goToChallenge() {
-  clearTimeout(selectedTimer);
-  const player = GameLogic.getSelectedPlayer(state);
-  if (!player) {
-    alert("Zgjidh fillimisht një lojtar.");
-    return;
-  }
-
-  state.currentTask = null;
-  state.usedRescueThisTurn = false;
-  saveState();
-
-  document.getElementById("choiceCard").classList.remove("hidden");
-  document.getElementById("taskCard").classList.add("hidden");
-
-  renderChallengePlayer(player);
-  showScreen("challengeScreen");
-}
-
-function chooseTask(type) {
-  const card = GameLogic.getTask(state, type);
-  saveState();
-  showTask(card);
-}
-
-function useRescue() {
-  const result = GameLogic.useRescue(state);
-  if (!result.ok) {
-    alert(result.message);
-    return;
-  }
-
-  saveState();
-  showTask(result.task);
-}
-
-function showTask(card) {
-  document.getElementById("choiceCard").classList.add("hidden");
-  document.getElementById("taskCard").classList.remove("hidden");
-
-  const player = GameLogic.getSelectedPlayer(state);
-  const prefix = player ? `${player.name}, ` : "";
-
-  const taskType = document.getElementById("taskType");
-  const taskText = document.getElementById("taskText");
-  taskType.className = "task-type";
-
-  if (card.type === "truth") {
-    taskType.textContent = "💬 VËRTET";
-  } else if (card.type === "dare") {
-    taskType.textContent = "🔥 GUXIM";
-    taskType.classList.add("dare");
-  } else if (card.type === "rescue") {
-    taskType.textContent = "🃏 KARTË SHPËTIMI";
-    taskType.classList.add("rescue");
-  } else {
-    taskType.textContent = "🎁 KARTË SURPRIZË";
-    taskType.classList.add("surprise");
-  }
-
-  taskText.textContent = prefix + card.text;
-
-  const rescueBtn = document.getElementById("rescueBtn");
-  if (card.type === "rescue" || card.type === "surprise") {
-    rescueBtn.disabled = true;
-  } else {
-    const selected = GameLogic.getSelectedPlayer(state);
-    rescueBtn.disabled = !selected || !selected.rescueAvailable;
-  }
-}
-
-function completeTask(completed) {
-  const item = GameLogic.applyResult(state, completed);
-  saveState();
-  renderAll();
-
-  if (!item) return;
-
-  showResult(item.label);
-}
-
-function showResult(text) {
-  document.getElementById("resultText").textContent = text;
-  document.getElementById("resultSubtext").textContent = "Po kthehemi te tavolina...";
-  showScreen("resultScreen");
-  setTimeout(() => {
-    if (state.suddenDeath.active) {
-      showWinnerScreen();
-    } else if (GameLogic.isRoundLimitReached(state)) {
-      const showWinner = confirm("Loja arriti numrin e raundeve. Do shfaqësh fituesin? OK = Shfaq fituesin, Cancel = Vazhdo pa limit.");
-      if (showWinner) {
-        showWinnerScreen();
-      } else {
-        state.roundLimit = "unlimited";
-        saveState();
-        renderAll();
-        showScreen("tableScreen");
-      }
-    } else {
-      document.getElementById("selectedCard").classList.add("hidden");
-      showScreen("tableScreen");
-    }
-  }, 1300);
-}
-
-function askFinishGame() {
-  const ok = confirm("A do ta mbyllësh lojën dhe të shfaqësh fituesin?");
-  if (!ok) return;
-  showWinnerScreen();
-}
-
-function showWinnerScreen() {
-  const top = GameLogic.topPlayers(state);
-  if (!top.length) {
-    alert("Shto lojtarë për të shfaqur fituesin.");
-    return showScreen("playersScreen");
-  }
-
-  if (top.length > 1) {
-    if (!state.suddenDeath.active) {
-      alert("Ka barazim në vend të parë. Aktivizohet Sudden Death: vazhdoni me lojtarët në barazim derisa të mbetet një fitues.");
-    }
-    state.suddenDeath.active = true;
-    state.suddenDeath.contenders = top.map(p => p.id);
-    saveState();
-    renderAll();
-    return showScreen("tableScreen");
-  }
-
-  state.suddenDeath = { active: false, contenders: [] };
-  saveState();
-  const winner = top[0];
-  const ranking = [winner, ...GameLogic.sortedPlayers(state).filter(player => player.id !== winner.id)];
-
-  document.getElementById("winnerName").textContent = `${winner.avatar} ${winner.name}`;
-  document.getElementById("winnerScore").textContent = `${GameLogic.formatScore(winner.score)} pikë`;
-
-  renderFinalRanking(ranking);
-  showScreen("winnerScreen");
-}
-
-function renderAll() {
-  renderPlayers();
-  renderRoundOptions();
-  renderTable();
-  renderScores();
-  renderHistory();
-  renderRoundStatus();
-  renderMenuLabels();
-}
-
-function renderPlayers() {
-  const list = document.getElementById("playersList");
-  const playersCount = document.getElementById("playersCount");
-
-  list.innerHTML = "";
-
-  state.players.forEach(player => {
-    const li = document.createElement("li");
-    li.className = player.removed ? "removed" : "";
-
-    const left = document.createElement("div");
-    left.className = "player-mini";
-    left.innerHTML = `<span class="avatar-dot">${player.avatar}</span><strong>${escapeHtml(player.name)}</strong>${player.removed ? "<small>i larguar</small>" : ""}`;
-
-    const remove = document.createElement("button");
-    remove.className = "remove-btn";
-    remove.textContent = player.removed ? "Larguar" : "Hiq";
-    remove.disabled = player.removed;
-    remove.addEventListener("click", () => {
-      GameLogic.removePlayer(state, player.id);
-      saveState();
-      renderAll();
-    });
-
-    li.appendChild(left);
-    li.appendChild(remove);
-    list.appendChild(li);
-  });
-
-  playersCount.textContent = `${GameLogic.activePlayers(state).length}/12`;
-}
-
-function renderRoundOptions() {
-  document.querySelectorAll(".round-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.rounds === String(state.roundLimit));
-  });
-}
-
-function renderTable() {
-  const table = document.getElementById("orbitalTable");
-  const startBtn = document.getElementById("startPickBtn");
-  const ring = table.querySelector(".orbit-ring");
-
-  table.innerHTML = "";
-  table.appendChild(ring);
-  table.appendChild(startBtn);
-
-  const active = GameLogic.activePlayers(state);
-  const center = 135;
-  const radius = 128;
-
-  active.forEach((player, index) => {
-    const chip = document.createElement("div");
-    chip.className = "orbit-player";
-    chip.dataset.playerId = player.id;
-
-    const angle = (2 * Math.PI / active.length) * index - Math.PI / 2;
-    const x = center + radius * Math.cos(angle) - 38;
-    const y = center + radius * Math.sin(angle) - 21;
-
-    chip.style.left = `${x}px`;
-    chip.style.top = `${y}px`;
-    chip.innerHTML = `<span class="small-emoji">${player.avatar}</span>${escapeHtml(player.name)}`;
-
-    table.appendChild(chip);
-  });
-}
-
-function renderScores() {
-  const scoreList = document.getElementById("scoreList");
-  scoreList.innerHTML = "";
-
-  GameLogic.sortedPlayers(state).forEach(player => {
-    const li = document.createElement("li");
-    li.className = player.removed ? "removed" : "";
-    li.innerHTML = `
-      <span>${player.avatar} ${escapeHtml(player.name)} ${player.removed ? "<small>i larguar</small>" : ""}</span>
-      <strong>${GameLogic.formatScore(player.score)} pikë</strong>
-    `;
-    scoreList.appendChild(li);
-  });
-}
-
-function renderHistory() {
-  const historyList = document.getElementById("historyList");
-  historyList.innerHTML = "";
-
-  if (state.history.length === 0) {
-    const li = document.createElement("li");
-    li.textContent = "Ende nuk ka veprime.";
-    historyList.appendChild(li);
-    return;
-  }
-
-  state.history.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = item.label;
-    historyList.appendChild(li);
-  });
-}
-
-function renderRoundStatus() {
-  const category = GameData.categories[state.selectedCategory] || GameData.categories.mix;
-  document.getElementById("tableCategory").textContent = `${category.emoji} ${category.label}`;
-
-  const current = state.roundsPlayed + 1;
-  const limit = state.roundLimit === "unlimited" ? "∞" : state.roundLimit;
-  document.getElementById("roundStatus").textContent = `${current} / ${limit}`;
-}
-
-function renderChallengePlayer(player) {
-  document.getElementById("challengeHeaderName").textContent = player.name;
-  document.getElementById("activeAvatar").textContent = player.avatar;
-  document.getElementById("activePlayerName").textContent = player.name;
-  document.getElementById("activePlayerScore").textContent = `${GameLogic.formatScore(player.score)} pikë`;
-}
-
-function renderFinalRanking(ranking) {
-  const list = document.getElementById("finalRanking");
-  list.innerHTML = "";
-
-  const medals = ["🥇", "🥈", "🥉"];
-
-  ranking.forEach((player, index) => {
-    const li = document.createElement("li");
-    const medal = medals[index] || `${index + 1}.`;
-    li.innerHTML = `
-      <span>${medal} ${player.avatar} ${escapeHtml(player.name)} ${player.removed ? "<small>i larguar</small>" : ""}</span>
-      <strong>${GameLogic.formatScore(player.score)}</strong>
-    `;
-    list.appendChild(li);
-  });
-}
-
-function openMenu() {
-  stopPicking();
-  const isChallenge = document.getElementById("challengeScreen").classList.contains("active");
-
-  document.querySelectorAll(".table-only").forEach(el => el.classList.toggle("hidden", isChallenge));
-  document.querySelectorAll(".challenge-only").forEach(el => el.classList.toggle("hidden", !isChallenge));
-
-  renderMenuLabels();
-
-  document.getElementById("sheetBackdrop").classList.remove("hidden");
-  document.getElementById("bottomSheet").classList.remove("hidden");
-}
-
-function closeMenu() {
-  document.getElementById("sheetBackdrop").classList.add("hidden");
-  document.getElementById("bottomSheet").classList.add("hidden");
-}
-
-function renderMenuLabels() {
-  document.getElementById("toggleSurpriseBtn").textContent = `Kartat surprizë: ${state.surpriseEnabled ? "ON" : "OFF"}`;
-}
-
-function showScreen(id) {
-  if (id !== "tableScreen" && document.getElementById("tableScreen").classList.contains("active")) stopPicking();
-  screens.forEach(screenId => document.getElementById(screenId).classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  if (id === "tableScreen") clearSelectedCard();
-  refreshContinueButton();
-}
-
-function showModal(id) {
-  document.getElementById(id).classList.remove("hidden");
-}
-
-function hideModal(id) {
-  document.getElementById(id).classList.add("hidden");
-}
-
-function saveState() {
-  StorageService.save(state);
-  refreshContinueButton();
-}
-
-function refreshContinueButton() {
-  const btn = document.getElementById("continueGameBtn");
-  btn.disabled = !StorageService.hasSave();
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, s => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  }[s]));
-}
-
-
-function clearSelectedCard() {
-  const card = document.getElementById("selectedCard");
-  if (card) card.classList.add("hidden");
-
-  document.querySelectorAll(".orbit-player").forEach(chip => {
-    chip.classList.remove("selected", "scanning");
-  });
-}
-
-function stopPicking() {
-  clearInterval(pickingInterval);
-  clearTimeout(selectedTimer);
-  pickingInterval = null;
-  clearSelectedCard();
-  const button = document.getElementById("startPickBtn");
-  button.disabled = false;
-  button.textContent = "START";
-  document.querySelector(".orbit-ring").classList.remove("fast");
-}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(el&&!el.disabled)selectAction(el.dataset.action,el);else if(e.target===overlay)closeDialog()});
+document.addEventListener('submit',e=>{if(!['create-form','rename-form'].includes(e.target.id))return;e.preventDefault();const create=e.target.id==='create-form',name=(create?$('#name'):$('#new-name')).value.trim();const error=$('#form-error');if(!name){error.textContent='Shkruaj një emër.';return}if(data.profiles.some(p=>p.name.toLocaleLowerCase('sq')===name.toLocaleLowerCase('sq')&&(create||p.id!==activeProfile))){error.textContent='Ky emër ekziston. Zgjidh një emër tjetër.';return}if(create){const l=Number(new FormData(e.target).get('level'));const p={id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),name,level:l,progress:{},last:null};data.profiles.push(p);activeProfile=p.id;guest=false;save();view='profile';render()}else{profile().name=name;save();closeDialog();render()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.setting){data.settings[el.dataset.setting]=el.checked;theme();save();return}if(el.id==='import-file'&&el.files?.[0]){const file=el.files[0];if(file.size>5*1024*1024){toast('Skedar shumë i madh.');return}file.text().then(t=>{try{const x=JSON.parse(t);if(!importValid(x))throw Error();confirmAction('Importo progresin','Kjo kopje do të zëvendësojë të gjitha profilet dhe cilësimet në këtë pajisje.',()=>{data={profiles:x.profiles,settings:{dark:!!x.settings?.dark,large:!!x.settings?.large,sound:!!x.settings?.sound}};save();render();toast('Progresi u importua.');})}catch{toast('Skedari nuk është një kopje e vlefshme.')}});el.value=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden)closeDialog();else if(edit){edit=false;updateGame()}else back();return}if(view!=='game'||!overlay.hidden||!edit||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();erase();return}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();let ent=getEntry();if(ent){cursor=Math.max(0,Math.min(ent.a.length-1,cursor+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)));updateGame()}return}const letter=e.key.toUpperCase().normalize('NFC');if(/^[A-ZËÇ]$/.test(letter)){e.preventDefault();typeLetter(letter)}});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});window.addEventListener('appinstalled',()=>{installPrompt=null;if(view==='home')render();toast('Fjalëkryq u instalua!')});
+document.addEventListener('visibilitychange',()=>{timerLast=Date.now();if(view==='game')persistAttempt()});window.addEventListener('pagehide',()=>{if(view==='game')persistAttempt()});
+setInterval(()=>{const now=Date.now(),delta=Math.min(2,Math.round((now-timerLast)/1000));timerLast=now;if(view==='game'&&attempt&&!attempt.finished&&!document.hidden&&overlay.hidden&&delta>0){attempt.seconds+=delta;attempt.totalSeconds=(attempt.totalSeconds||0)+delta;if($('#timer'))$('#timer').textContent='◷ '+timeText(attempt.seconds);if(attempt.seconds%5<delta)persistAttempt()}},1000);
+if('serviceWorker'in navigator&&['https:','http:'].includes(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+render();
